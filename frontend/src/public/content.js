@@ -3,7 +3,7 @@ export const GYM = {
   address: '100 Olympic Way',
   email: 'hello@apexgym.example',
   phone: '+00 000 000 0000',
-  hours: 'Monday to Saturday, 6:00 AM to 10:00 PM',
+  hours: 'Every day, 6:00 AM to 10:00 PM',
 };
 
 export const PROGRAMS = [
@@ -79,7 +79,7 @@ export const POSTS = [
 ];
 
 export const FAQS = [
-  ['When are you open?', `${GYM.hours}. We are closed on Sundays.`],
+  ['When are you open?', `${GYM.hours}.`],
   ['How do I join?', 'Choose a plan and fill in the registration form. Your account is created straight away, and you pay at the front desk to activate it.'],
   ['How does check-in work?', 'Open the member app and scan the QR code on the gate screen. The code changes every 30 seconds, so a photo of it stops working. If you have trouble, reception can check you in.'],
   ['Does the Rep Counter record me?', 'No. Your camera video is processed inside your own browser and is never uploaded. Only the exercise, the rep count, the time and the form score are saved.'],

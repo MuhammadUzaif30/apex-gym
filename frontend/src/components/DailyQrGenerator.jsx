@@ -239,7 +239,7 @@ export default function DailyQrGenerator() {
                 <QrCode size={40} className="text-slate-600" />
               </div>
               <p className="text-slate-400 text-sm">No QR code generated yet for today.</p>
-              <p className="text-slate-600 text-xs">Click the button below to generate.</p>
+              <p className="text-slate-400 text-xs">Click the button below to generate.</p>
             </div>
           )}
 

@@ -121,7 +121,7 @@ export default function Sidebar({ isOpen, onClose }) {
             <span>Opening hours</span>
           </div>
           <p className="text-[11px] text-slate-500 leading-relaxed">
-            Monday to Saturday, 6:00 AM to 10:00 PM.
+            Every day, 6:00 AM to 10:00 PM.
           </p>
         </div>
       </aside>

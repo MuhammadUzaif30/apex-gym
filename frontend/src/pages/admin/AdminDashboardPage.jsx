@@ -220,7 +220,7 @@ export default function AdminDashboardPage() {
                         ? 'bg-red-500/20 text-red-400 border border-red-500/30'
                         : 'bg-amber-500/10 text-amber-400 border border-amber-500/30'
                     }`}>
-                      {item.daysRemaining === 0 ? 'Expires Today!' : `${item.daysRemaining} days left`}
+                      {item.daysRemaining === 0 ? 'Expires Today!' : `${item.daysRemaining} day${item.daysRemaining === 1 ? '' : 's'} left`}
                     </span>
 
                     <button
