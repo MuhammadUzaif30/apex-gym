@@ -9,7 +9,7 @@ import java.util.Optional;
 
 @Repository
 public interface MembershipRepository extends MongoRepository<Membership, String> {
-    Optional<Membership> findTopByMemberIdOrderByStartDateDesc(String memberId);
+    Optional<Membership> findTopByMemberIdOrderByStartDateDescIdDesc(String memberId);
     List<Membership> findByMemberId(String memberId);
     List<Membership> findByExpiryDate(String expiryDate);
     List<Membership> findByExpiryDateBetween(String startDate, String endDate);

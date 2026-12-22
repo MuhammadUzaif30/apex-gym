@@ -48,7 +48,7 @@ public class RedListService {
             if ("ROLE_ADMIN".equals(member.getRole())) continue;
 
             // Exclude members who are officially paused
-            Optional<Membership> msOpt = membershipRepository.findTopByMemberIdOrderByStartDateDesc(member.getId());
+            Optional<Membership> msOpt = membershipRepository.findTopByMemberIdOrderByStartDateDescIdDesc(member.getId());
             if (msOpt.isPresent() && StringUtils.hasText(msOpt.get().getPauseReason())) {
                 continue;
             }
@@ -121,7 +121,7 @@ public class RedListService {
             if ("22+".equals(rangeFilter) && days < 22) continue;
 
             Optional<Member> memberOpt = memberRepository.findById(c.getMemberId());
-            Optional<Membership> msOpt = membershipRepository.findTopByMemberIdOrderByStartDateDesc(c.getMemberId());
+            Optional<Membership> msOpt = membershipRepository.findTopByMemberIdOrderByStartDateDescIdDesc(c.getMemberId());
 
             Map<String, Object> map = new HashMap<>();
             map.put("id", c.getId());

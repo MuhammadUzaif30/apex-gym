@@ -77,7 +77,7 @@ public class AttendanceService {
             throw new IllegalStateException("Check-in Blocked: Membership is currently Paused/Frozen. Please resume membership at the front desk.");
         }
 
-        Optional<Membership> msOpt = membershipRepository.findTopByMemberIdOrderByStartDateDesc(memberId);
+        Optional<Membership> msOpt = membershipRepository.findTopByMemberIdOrderByStartDateDescIdDesc(memberId);
         if (msOpt.isPresent()) {
             Membership ms = msOpt.get();
             if (ms.getExpiryDate() != null) {

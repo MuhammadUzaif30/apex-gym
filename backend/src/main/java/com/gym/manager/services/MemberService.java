@@ -49,7 +49,7 @@ public class MemberService {
         for (Member m : members) {
             if ("ROLE_ADMIN".equals(m.getRole())) continue;
 
-            Optional<Membership> msOpt = membershipRepository.findTopByMemberIdOrderByStartDateDesc(m.getId());
+            Optional<Membership> msOpt = membershipRepository.findTopByMemberIdOrderByStartDateDescIdDesc(m.getId());
             String paymentStatus = msOpt.map(Membership::getPaymentStatus).orElse("Pending");
             String expiryDate = msOpt.map(Membership::getExpiryDate).orElse("N/A");
             String planName = msOpt.map(Membership::getPlanName).orElse("N/A");
@@ -113,7 +113,7 @@ public class MemberService {
         Member m = memberRepository.findById(memberId)
                 .orElseThrow(() -> new IllegalArgumentException("Member not found: " + memberId));
 
-        Optional<Membership> msOpt = membershipRepository.findTopByMemberIdOrderByStartDateDesc(memberId);
+        Optional<Membership> msOpt = membershipRepository.findTopByMemberIdOrderByStartDateDescIdDesc(memberId);
         String expiryDate = msOpt.map(Membership::getExpiryDate).orElse(null);
         long daysRemaining = 0;
         String currentStatus = m.getStatus();
@@ -232,7 +232,7 @@ public class MemberService {
         Member m = memberRepository.findById(memberId)
                 .orElseThrow(() -> new IllegalArgumentException("Member not found: " + memberId));
 
-        Membership ms = membershipRepository.findTopByMemberIdOrderByStartDateDesc(memberId)
+        Membership ms = membershipRepository.findTopByMemberIdOrderByStartDateDescIdDesc(memberId)
                 .orElseThrow(() -> new IllegalArgumentException("Active membership not found"));
 
         m.setStatus("Paused");
@@ -251,7 +251,7 @@ public class MemberService {
         Member m = memberRepository.findById(memberId)
                 .orElseThrow(() -> new IllegalArgumentException("Member not found: " + memberId));
 
-        Membership ms = membershipRepository.findTopByMemberIdOrderByStartDateDesc(memberId)
+        Membership ms = membershipRepository.findTopByMemberIdOrderByStartDateDescIdDesc(memberId)
                 .orElseThrow(() -> new IllegalArgumentException("Membership not found"));
 
         m.setStatus("Active");
@@ -282,7 +282,13 @@ public class MemberService {
     }
 
     private synchronized String generateNextMemberCode() {
-        long count = memberRepository.count();
-        return String.format("GYM-%03d", count + 1);
+        // Highest existing number + 1, so deleting a member never leads to a duplicate code
+        int highest = memberRepository.findAll().stream()
+                .map(Member::getMemberCode)
+                .filter(code -> code != null && code.matches("GYM-\\d{1,9}"))
+                .mapToInt(code -> Integer.parseInt(code.substring(4)))
+                .max()
+                .orElse(0);
+        return String.format("GYM-%03d", highest + 1);
     }
 }

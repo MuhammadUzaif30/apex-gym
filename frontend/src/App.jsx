@@ -56,6 +56,7 @@ export default function App() {
       <Route path="/" element={<LandingPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/admin-setup" element={<AdminSetupPage />} />
+      <Route path="/register-member" element={<RegisterMemberPage />} />
 
       <Route element={<ProtectedRoute role="admin" />}>
         <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
@@ -63,7 +64,6 @@ export default function App() {
         <Route path="/admin/red-list" element={<RedListPage />} />
         <Route path="/admin/payments" element={<PaymentsPage />} />
         <Route path="/admin/admins" element={<AdminManagementPage />} />
-        <Route path="/register-member" element={<RegisterMemberPage />} />
       </Route>
 
       <Route element={<ProtectedRoute role="member" />}>

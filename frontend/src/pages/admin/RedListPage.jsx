@@ -100,7 +100,7 @@ export default function RedListPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
         <div>
-          <h1 className="text-3xl font-black tracking-tight text-white uppercase flex items-center gap-3">
+          <h1 className="text-3xl font-black tracking-tight text-slate-900 uppercase flex items-center gap-3">
             <span>No-Show</span>
             <span className="text-red-500">Red-List</span>
           </h1>
@@ -122,11 +122,11 @@ export default function RedListPage() {
       {/* Auto-Resolution Banner */}
       <div className="p-4 rounded-2xl bg-gradient-to-r from-red-500/10 via-amber-500/10 to-transparent border border-red-500/30 flex items-start gap-3">
         <Sparkles size={20} className="text-yellow-400 shrink-0 mt-0.5" />
-        <div className="text-xs text-slate-300">
-          <span className="font-extrabold text-white block uppercase tracking-wider">
+        <div className="text-xs text-slate-600">
+          <span className="font-extrabold text-slate-900 block uppercase tracking-wider">
             Auto-Resolution Protocol Active
           </span>
-          Members on this red list are constantly monitored. As soon as a member checks in at the gate or through staff assistance, their case is <strong className="text-emerald-400">automatically marked as 'Returned'</strong> and removed from the active intervention queue.
+          Members on this red list are constantly monitored. As soon as a member checks in at the gate or through staff assistance, their case is <strong className="text-emerald-600">automatically marked as 'Returned'</strong> and removed from the active intervention queue.
         </div>
       </div>
 

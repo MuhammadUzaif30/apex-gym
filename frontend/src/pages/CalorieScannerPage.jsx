@@ -156,7 +156,7 @@ export default function CalorieScannerPage() {
           <Utensils size={22} />
         </div>
         <div>
-          <h1 className="text-xl font-bold text-white">Calorie Scanner</h1>
+          <h1 className="text-xl font-bold text-slate-900">Calorie Scanner</h1>
           <p className="text-xs text-slate-400">Khane ki photo upload karein aur andazan calories jaanein.</p>
         </div>
       </div>

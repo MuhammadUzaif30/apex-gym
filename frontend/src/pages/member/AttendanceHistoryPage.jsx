@@ -158,7 +158,7 @@ export default function AttendanceHistoryPage() {
           <CalendarDays size={22} />
         </div>
         <div>
-          <h1 className="text-2xl font-black text-white uppercase tracking-tight">Attendance History</h1>
+          <h1 className="text-2xl font-black text-slate-900 uppercase tracking-tight">Attendance History</h1>
           <p className="text-xs text-slate-400">Apne gym visits, streak aur weekly goal ka poora record</p>
         </div>
       </div>

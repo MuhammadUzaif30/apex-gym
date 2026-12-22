@@ -123,7 +123,7 @@ export default function AddonsPage() {
 
       {/* Header */}
       <div className="pb-4 border-b border-slate-800">
-        <h1 className="text-3xl font-black text-white tracking-tight uppercase flex items-center gap-3">
+        <h1 className="text-3xl font-black text-slate-900 tracking-tight uppercase flex items-center gap-3">
           <span>Add-ons Store &</span>
           <span className="text-yellow-400">Settings</span>
         </h1>
@@ -221,7 +221,7 @@ export default function AddonsPage() {
       <div>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
-            <h2 className="text-xl font-black text-white uppercase tracking-tight">Available Add-ons Catalog</h2>
+            <h2 className="text-xl font-black text-slate-900 uppercase tracking-tight">Available Add-ons Catalog</h2>
             <p className="text-xs text-slate-400">Never pre-selected. Choose only what accelerates your goals.</p>
           </div>
 

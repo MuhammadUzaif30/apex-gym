@@ -55,13 +55,8 @@ public class DailyQrService {
         String today = LocalDate.now().toString();
         String token = "GYM_" + today + "_" + UUID.randomUUID().toString().replace("-", "").substring(0, 12).toUpperCase();
 
-        // Deactivate any previous QR for today
-        dailyQrCodeRepository.findByDate(today).ifPresent(existing -> {
-            existing.setActive(false);
-            dailyQrCodeRepository.save(existing);
-        });
-
-        DailyQrCode qr = new DailyQrCode();
+        // "date" is unique, so refresh today's record in place. Replacing the token invalidates the old QR.
+        DailyQrCode qr = dailyQrCodeRepository.findByDate(today).orElseGet(DailyQrCode::new);
         qr.setDate(today);
         qr.setQrToken(token);
         qr.setCreatedAt(LocalDateTime.now());
@@ -115,7 +110,7 @@ public class DailyQrService {
         }
 
         // Also check actual expiry date in membership record
-        Optional<Membership> msOpt = membershipRepository.findTopByMemberIdOrderByStartDateDesc(memberId);
+        Optional<Membership> msOpt = membershipRepository.findTopByMemberIdOrderByStartDateDescIdDesc(memberId);
         if (msOpt.isPresent()) {
             Membership ms = msOpt.get();
             if (ms.getExpiryDate() != null) {

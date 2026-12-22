@@ -44,6 +44,11 @@ public class CoachController {
                     .body(Map.of("message", "Sawal 1 se 500 characters ke beech hona chahiye."));
         }
 
+        if (!coach.isConfigured()) {
+            return ResponseEntity.status(503)
+                    .body(Map.of("message", "Ask Coach is not set up yet. Please ask the admin to add the Cohere API key."));
+        }
+
         String user = principal != null ? principal.getName() : "anonymous";
         if (!allowed(user)) {
             return ResponseEntity.status(429)

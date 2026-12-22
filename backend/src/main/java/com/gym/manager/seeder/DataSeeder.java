@@ -5,6 +5,7 @@ import com.gym.manager.repositories.*;
 import com.gym.manager.services.RedListService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
@@ -30,6 +31,9 @@ public class DataSeeder implements CommandLineRunner {
     private final PasswordEncoder passwordEncoder;
     private final RedListService redListService;
 
+    @Value("${gym.demo.admin-enabled:false}")
+    private boolean demoAdminEnabled;
+
     public DataSeeder(MemberRepository memberRepository,
                       PlanRepository planRepository,
                       MembershipRepository membershipRepository,
@@ -54,6 +58,8 @@ public class DataSeeder implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
+        seedDemoAdmin();
+
         // Seed only if no non-admin members exist yet
         // We check for plans as a proxy — plans are always seeded with demo members
         if (planRepository.count() > 0) {
@@ -182,7 +188,7 @@ public class DataSeeder implements CommandLineRunner {
         createMembership(m15, plan3, today.minusMonths(1).toString(), today.plusMonths(5).toString(), "Paid");
 
         // 5. Sample Attendance Logs
-        attendanceRepository.save(new Attendance(m1.getId(), m1.getName(), LocalDateTime.now().minusHours(3), today.toString(), "QR_SCAN", null));
+        // John Doe (m1) is not checked in today, so his QR check-in can be demonstrated
         attendanceRepository.save(new Attendance(m2.getId(), m2.getName(), LocalDateTime.now().minusHours(1), today.toString(), "QR_SCAN", null));
         attendanceRepository.save(new Attendance(m14.getId(), m14.getName(), LocalDateTime.now().minusHours(5), today.toString(), "ASSISTED", "Forgot NFC phone card"));
         attendanceRepository.save(new Attendance(m1.getId(), m1.getName(), LocalDateTime.now().minusDays(1).withHour(18).withMinute(30), today.minusDays(1).toString(), "QR_SCAN", null));
@@ -198,6 +204,15 @@ public class DataSeeder implements CommandLineRunner {
         redListService.scanAndSyncNoShowCases();
 
         log.info("DataSeeder completed successfully. 4 Plans, 4 Addons, 15 Demo Members and No-Show cases initialized.");
+    }
+
+    /** Local demos only (DEMO_ADMIN_ENABLED=true). Otherwise use the /admin-setup page. */
+    private void seedDemoAdmin() {
+        if (!demoAdminEnabled || memberRepository.countByRole("ROLE_ADMIN") > 0) return;
+
+        memberRepository.save(new Member("ADMIN-001", "Demo Admin", "+19876543210", "admin@gym.com",
+                passwordEncoder.encode("admin123"), "ROLE_ADMIN", "Active", true));
+        log.warn("Demo admin admin@gym.com created with a publicly known password. Never enable this online.");
     }
 
     private Member createMember(String code, String name, String phone, String email, String status, String lastVisit, int streak, int goal) {

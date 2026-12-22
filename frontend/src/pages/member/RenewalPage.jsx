@@ -84,7 +84,7 @@ export default function RenewalPage() {
     <div className="space-y-8 max-w-5xl mx-auto">
       {/* Header */}
       <div className="pb-4 border-b border-slate-800">
-        <h1 className="text-3xl font-black text-white tracking-tight uppercase flex items-center gap-3">
+        <h1 className="text-3xl font-black text-slate-900 tracking-tight uppercase flex items-center gap-3">
           <span>Membership</span>
           <span className="text-yellow-400">Renewal</span>
         </h1>
@@ -134,7 +134,7 @@ export default function RenewalPage() {
 
       {/* Renewal Tier Options */}
       <div>
-        <h2 className="text-lg font-black text-white uppercase tracking-tight mb-4">
+        <h2 className="text-lg font-black text-slate-900 uppercase tracking-tight mb-4">
           Select Extension Term
         </h2>
 

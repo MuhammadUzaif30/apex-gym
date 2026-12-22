@@ -20,7 +20,7 @@ public class CoachService {
 
     private static final Logger log = LoggerFactory.getLogger(CoachService.class);
 
-    @Value("${gym.cohere.api-key}")
+    @Value("${gym.cohere.api-key:}")
     private String apiKey;
 
     @Value("${gym.cohere.coach-model:command-a-03-2025}")
@@ -51,6 +51,10 @@ public class CoachService {
             "\n\n⚠️ Ye AI ki general maloomat hai, kisi certified trainer ya doctor ki salah nahi. "
                     + "Apne gym trainer ya doctor se mashwara zaroor lein.";
 
+    public boolean isConfigured() {
+        return apiKey != null && !apiKey.isBlank();
+    }
+
     public String ask(String question, List<Map<String, String>> history) {
         List<Map<String, String>> messages = new ArrayList<>();
         messages.add(Map.of("role", "system", "content", SYSTEM_PROMPT));
@@ -69,7 +73,7 @@ public class CoachService {
         messages.add(Map.of("role", "user", "content", question));
 
         HttpHeaders headers = new HttpHeaders();
-        headers.setBearerAuth(apiKey);
+        headers.setBearerAuth(apiKey.trim());
         headers.setContentType(MediaType.APPLICATION_JSON);
 
         Map<String, Object> body = Map.of(

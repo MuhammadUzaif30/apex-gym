@@ -144,7 +144,17 @@ public class AuthController {
                 if (!uploadDirFile.exists()) {
                     uploadDirFile.mkdirs();
                 }
-                String fileName = UUID.randomUUID() + "_" + profileImage.getOriginalFilename();
+                String extension = switch (String.valueOf(profileImage.getContentType()).toLowerCase()) {
+                    case "image/jpeg" -> ".jpg";
+                    case "image/png" -> ".png";
+                    case "image/webp" -> ".webp";
+                    case "image/gif" -> ".gif";
+                    default -> null;
+                };
+                if (extension == null) {
+                    return ResponseEntity.badRequest().body(Map.of("error", "Only JPG, PNG, WEBP or GIF photos are supported."));
+                }
+                String fileName = UUID.randomUUID() + extension;
                 Path filePath = Paths.get(uploadDir + fileName);
                 Files.write(filePath, profileImage.getBytes());
                 member.setProfilePicture("/uploads/" + fileName);

@@ -111,7 +111,7 @@ export default function BmiCalculatorPage() {
           <Calculator size={22} />
         </div>
         <div>
-          <h1 className="text-xl font-bold text-white">BMI Calculator</h1>
+          <h1 className="text-xl font-bold text-slate-900">BMI Calculator</h1>
           <p className="text-xs text-slate-400">Body Mass Index calculate karein aur apni fitness category jaanein.</p>
         </div>
       </div>

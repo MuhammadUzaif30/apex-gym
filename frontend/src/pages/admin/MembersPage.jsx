@@ -180,7 +180,7 @@ export default function MembersPage() {
       {/* Top Header & Tab Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
         <div>
-          <h1 className="text-3xl font-black tracking-tight text-white uppercase flex items-center gap-3">
+          <h1 className="text-3xl font-black tracking-tight text-slate-900 uppercase flex items-center gap-3">
             <span>Members &</span>
             <span className="text-yellow-400">Plans</span>
           </h1>
@@ -276,9 +276,9 @@ export default function MembersPage() {
                     </tr>
                   ) : (
                     members.map((m) => {
-                      const isPaused = 'Paused'.equalsIgnoreCase(m.status);
-                      const isExpired = 'Expired'.equalsIgnoreCase(m.status);
-                      const isPending = 'Pending'.equalsIgnoreCase(m.paymentStatus);
+                      const isPaused = m.status === 'Paused';
+                      const isExpired = m.status === 'Expired';
+                      const isPending = m.paymentStatus === 'Pending';
 
                       return (
                         <tr key={m.id} className="hover:bg-slate-900/40 transition">
@@ -407,7 +407,7 @@ export default function MembersPage() {
         <div className="space-y-6">
           <div className="flex justify-between items-center">
             <div>
-              <h2 className="text-xl font-bold text-white uppercase tracking-tight">Active Membership Plans</h2>
+              <h2 className="text-xl font-bold text-slate-900 uppercase tracking-tight">Active Membership Plans</h2>
               <p className="text-xs text-slate-400">Configure duration tiers, base pricing, discounts, and tier privileges</p>
             </div>
             <button

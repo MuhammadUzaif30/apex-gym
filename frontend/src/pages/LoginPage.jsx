@@ -59,9 +59,12 @@ export default function LoginPage() {
         navigate('/member/home');
       }
     } catch (err) {
+      const serverDown = !err.response || err.response.status >= 500;
       setError(
         err.response?.data?.error ||
-        'Invalid credentials. Please try again.'
+        (serverDown
+          ? "Can't reach the server. Please check that the backend is running."
+          : 'Login failed. Please try again.')
       );
     } finally {
       setLoading(false);

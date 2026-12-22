@@ -1,0 +1,33 @@
+name: apex-gym
+
+services:
+  mongo:
+    image: mongo:7
+    command: ["mongod", "--wiredTigerCacheSizeGB", "0.25", "--bind_ip_all"]
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 3s
+      timeout: 10s
+      retries: 30
+
+  backend:
+    build: ./backend
+    image: apex-gym-backend
+    depends_on:
+      mongo:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      PORT: "8080"
+      TZ: ${TZ:-Asia/Karachi}
+      JAVA_TOOL_OPTIONS: "-Xmx384m"
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8090}:8080"
+    volumes:
+      - uploads:/app/uploads
+
+volumes:
+  mongo-data:
+  uploads:

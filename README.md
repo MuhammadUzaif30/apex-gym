@@ -8,7 +8,7 @@ A modern, production-grade gym management web application built with **Spring Bo
 
 - **Dark Athletic Gym Aesthetic**: High-contrast slate charcoal (`#0a0d14`, `#111622`), glowing neon accents (Gold `#eab308`, Emerald `#22c55e`, Crimson `#ef4444`, Cyan `#06b6d4`), responsive mobile-first navigation.
 - **Spring Boot 3.2+ Backend**: RESTful APIs, Spring Data MongoDB, BCrypt password hashing, stateless JWT authentication, and CORS security.
-- **Embedded MongoDB Wire-Protocol Server**: Out-of-the-box in-memory fallback on port `27017` ensuring MongoDB Compass compatibility without requiring pre-installed MongoDB binaries. If local MongoDB service is running, it connects automatically.
+- **MongoDB**: runs in Docker through `docker-compose.yml`. An in-memory server is also available for development (`MONGODB_EMBEDDED_ENABLED=true`, off by default).
 - **Scheduled Automations (`@Scheduled`)**:
   - `9:00 AM`: Daily Expiry Reminder Job (scans 7-day, 3-day, and today expiries, checks privacy consent, dispatches WhatsApp template).
   - `8:00 AM`: Daily No-Show Red-List Scanner (tracks active members absent 10+ days without duplicate case creation).
@@ -91,21 +91,50 @@ A modern, production-grade gym management web application built with **Spring Bo
 
 ## 🚀 Running Locally
 
-### Prerequisites
-- Java 17+ (OpenJDK 25 bundled)
-- Node.js 18+ (Node v24.17 bundled)
-- MongoDB Compass (optional, connect to `mongodb://localhost:27017/gym_manager_db`)
+### Easiest way (Linux, macOS or WSL)
+Needs Docker and Node.js 18+. Java, Maven and MongoDB run inside Docker.
 
-### 1. Backend (Spring Boot)
-```powershell
+```bash
+./start-demo.sh           # start everything, then open http://localhost:5180
+./start-demo.sh --reset   # same, but wipe and re-create the demo data first
+./start-demo.sh --build   # same, but rebuild the backend after changing Java code
+```
+
+The first run creates `.env` with a random JWT secret. The first build downloads a few hundred MB.
+
+**Ask Coach and Calorie Scanner** need a Cohere key. Create one at https://dashboard.cohere.com/api-keys, put it after
+`COHERE_API_KEY=` in `.env`, then restart with `./start-demo.sh`. Everything else works without it.
+
+### Without Docker
+Needs JDK 17+, Maven, Node.js 18+ and a running MongoDB.
+
+```bash
 cd backend
-mvn spring-boot:run
+export MONGODB_URI=mongodb://localhost:27017/gym_manager_db
+export JWT_SECRET=any-random-text-of-at-least-32-characters
+export DEMO_ADMIN_ENABLED=true   # creates admin@gym.com / admin123, local demos only
+mvn spring-boot:run              # http://localhost:8080
 ```
-*Backend runs on `http://localhost:8080` (MongoDB wire-server on port `27017`).*
-
-### 2. Frontend (React + Vite)
-```powershell
+```bash
 cd frontend
-npm run dev
+npm install
+npm run dev                      # http://localhost:5173, set API_TARGET if the backend is not on 8080
 ```
-*Frontend runs on `http://localhost:5173` (proxies `/api` to `http://localhost:8080`).*
+
+---
+
+## 🎤 Demo Order
+
+Run `./start-demo.sh --reset` on the day: expiry and absence dates are relative to the day the data is created.
+Use a normal window for the admin and a private window for the member, so both stay logged in.
+
+1. **Landing page**, then log in with the **Admin / Owner** button.
+2. **Dashboard**: KPI cards, expiring members, then **Generate** today's QR code and copy its token.
+3. **Member window** (John Doe): scan the QR, or paste the token under "Enter QR token manually". The streak goes up.
+4. Back in **Dashboard**: refresh to see John's check-in.
+5. **Red List**: send a reminder, log an outcome. Assisted check-in for Stanley (Members page) removes him from the list.
+6. **Walk-In Registration**: add a member, then **Payments > Mark Paid** and show the receipt.
+7. **Member window**: renew with the simulated Safepay checkout, buy an add-on, Food Diary, BMI Calculator.
+8. **Ask Coach** and **Calorie Scanner**, if the Cohere key is set.
+
+Payments and WhatsApp messages are simulated. This setup is for local demos: do not put it online as is.

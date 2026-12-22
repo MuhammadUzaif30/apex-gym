@@ -1,10 +1,9 @@
 import axios from 'axios';
 
 const api = axios.create({
+  // No default Content-Type: axios picks JSON or multipart itself.
+  // Forcing JSON here would silently break photo and profile uploads.
   baseURL: '',
-  headers: {
-    'Content-Type': 'application/json',
-  },
 });
 
 api.interceptors.request.use(

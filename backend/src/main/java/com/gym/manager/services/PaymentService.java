@@ -55,7 +55,7 @@ public class PaymentService {
         Member member = memberRepository.findById(memberId)
                 .orElseThrow(() -> new IllegalArgumentException("Member not found: " + memberId));
 
-        Membership membership = membershipRepository.findTopByMemberIdOrderByStartDateDesc(memberId)
+        Membership membership = membershipRepository.findTopByMemberIdOrderByStartDateDescIdDesc(memberId)
                 .orElseThrow(() -> new IllegalArgumentException("Membership record not found for member: " + memberId));
 
         String txnRef = "TXN-MANUAL-" + member.getMemberCode() + "-" + System.currentTimeMillis();
@@ -84,6 +84,11 @@ public class PaymentService {
         }
 
         LocalDate newExpiry = baseDate.plusMonths(durationMonths);
+
+        // A new walk-in's expiry already covers the first plan period, so paying for it must not extend it again
+        if ("Pending".equalsIgnoreCase(membership.getPaymentStatus()) && baseDate.isAfter(today)) {
+            newExpiry = baseDate;
+        }
 
         membership.setPaymentStatus("Paid");
         membership.setExpiryDate(newExpiry.toString());
@@ -161,7 +166,7 @@ public class PaymentService {
             LocalDate today = LocalDate.now();
             LocalDate baseDate = today;
 
-            Optional<Membership> activeMembershipOpt = membershipRepository.findTopByMemberIdOrderByStartDateDesc(member.getId());
+            Optional<Membership> activeMembershipOpt = membershipRepository.findTopByMemberIdOrderByStartDateDescIdDesc(member.getId());
             if (activeMembershipOpt.isPresent()) {
                 Membership activeMembership = activeMembershipOpt.get();
                 if (activeMembership.getExpiryDate() != null) {

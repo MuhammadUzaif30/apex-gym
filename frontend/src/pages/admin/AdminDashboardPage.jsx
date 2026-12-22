@@ -79,7 +79,7 @@ export default function AdminDashboardPage() {
       {/* Top Banner / Actions Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-800">
         <div>
-          <h1 className="text-3xl font-black tracking-tight text-white uppercase flex items-center gap-3">
+          <h1 className="text-3xl font-black tracking-tight text-slate-900 uppercase flex items-center gap-3">
             <span>Admin</span>
             <span className="text-yellow-400">Dashboard</span>
           </h1>
@@ -267,16 +267,16 @@ export default function AdminDashboardPage() {
                 >
                   <div className="flex items-center gap-3">
                     <div className={`w-8 h-8 rounded-xl flex items-center justify-center font-bold text-xs ${
-                      chk.source === 'QR_SCAN'
+                      chk.source !== 'ASSISTED'
                         ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20'
                         : 'bg-purple-500/10 text-purple-400 border border-purple-500/20'
                     }`}>
-                      {chk.source === 'QR_SCAN' ? 'QR' : 'AST'}
+                      {chk.source !== 'ASSISTED' ? 'QR' : 'AST'}
                     </div>
                     <div>
                       <span className="font-bold text-white text-sm block">{chk.memberName}</span>
                       <span className="text-[11px] text-slate-400">
-                        {chk.source === 'QR_SCAN' ? 'Gate QR Turnstile' : `Staff Assisted: ${chk.assistedReason || 'Manual'}`}
+                        {chk.source !== 'ASSISTED' ? 'Gate QR Turnstile' : `Staff Assisted: ${chk.assistedReason || 'Manual'}`}
                       </span>
                     </div>
                   </div>

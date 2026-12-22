@@ -148,7 +148,7 @@ public class DailyAutomationService {
             totalMembers++;
 
             String status = m.getStatus();
-            Optional<Membership> msOpt = membershipRepository.findTopByMemberIdOrderByStartDateDesc(m.getId());
+            Optional<Membership> msOpt = membershipRepository.findTopByMemberIdOrderByStartDateDescIdDesc(m.getId());
             if (msOpt.isPresent() && msOpt.get().getExpiryDate() != null) {
                 try {
                     LocalDate exp = LocalDate.parse(msOpt.get().getExpiryDate());
