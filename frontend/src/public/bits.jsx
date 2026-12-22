@@ -25,7 +25,7 @@ export function Heading({ kicker, children, dark = false, link, linkText }) {
   return (
     <Reveal className="flex flex-wrap items-end justify-between gap-4 mb-10">
       <div>
-        <p className="text-[#ff2d78] text-xs font-bold uppercase tracking-[0.25em] mb-2">{kicker}</p>
+        <p className={`${dark ? 'text-[#ff2d78]' : 'text-[#d6145c]'} text-xs font-bold uppercase tracking-[0.25em] mb-2`}>{kicker}</p>
         <h2 className={`display text-5xl sm:text-6xl ${dark ? 'text-white' : 'text-black'}`}>{children}</h2>
       </div>
       {link && (

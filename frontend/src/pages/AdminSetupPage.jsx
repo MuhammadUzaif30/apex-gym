@@ -167,10 +167,10 @@ export default function AdminSetupPage() {
   };
 
   const inputClass =
-    'w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-5 py-4 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-fuchsia-500 focus:ring-2 focus:ring-fuchsia-500/20 transition duration-300';
+    'w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-5 py-4 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition duration-300';
 
   const primaryBtn =
-    'w-full mt-3 py-4 px-5 rounded-xl bg-gradient-to-r from-fuchsia-600 to-pink-500 text-white font-extrabold text-sm uppercase tracking-widest hover:from-fuchsia-500 hover:to-pink-400 hover:shadow-lg hover:shadow-fuchsia-500/25 focus:outline-none transition duration-300 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-3';
+    'w-full mt-3 py-4 px-5 rounded-xl bg-gradient-to-r from-brand-600 to-brand-500 text-white font-extrabold text-sm uppercase tracking-widest hover:from-brand-500 hover:to-brand-500 hover:shadow-lg hover:shadow-brand-500/25 focus:outline-none transition duration-300 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-3';
 
   return (
     <div
@@ -178,18 +178,18 @@ export default function AdminSetupPage() {
       style={{ backgroundImage: `url(${bgImage})` }}
     >
       <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/80 to-black/60" />
-      <div className="absolute top-10 left-10 w-72 h-72 bg-fuchsia-600/10 blur-[120px] rounded-full" />
-      <div className="absolute bottom-10 right-10 w-72 h-72 bg-pink-600/10 blur-[120px] rounded-full" />
+      <div className="absolute top-10 left-10 w-72 h-72 bg-brand-600/10 blur-[120px] rounded-full" />
+      <div className="absolute bottom-10 right-10 w-72 h-72 bg-brand-600/10 blur-[120px] rounded-full" />
 
       <div className="relative z-10 min-h-screen flex items-center justify-center px-5 py-10">
         <div className="w-full max-w-md">
           {/* Brand */}
           <div className="text-center mb-7">
-            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-fuchsia-600 to-pink-400 text-white shadow-xl shadow-fuchsia-600/30 mb-4 transform -rotate-6">
+            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-brand-600 to-brand-500 text-white shadow-xl shadow-brand-600/30 mb-4 transform -rotate-6">
               <Dumbbell size={28} />
             </div>
             <h1 className="text-3xl font-black tracking-tight text-white uppercase">
-              APEX<span className="text-fuchsia-500">GYM</span> OS
+              APEX<span className="text-brand-500">GYM</span> OS
             </h1>
           </div>
 
@@ -202,7 +202,7 @@ export default function AdminSetupPage() {
             {/* CLOSED */}
             {step === 'closed' && (
               <div className="text-center py-4">
-                <div className="w-14 h-14 mx-auto rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-fuchsia-400 mb-4">
+                <div className="w-14 h-14 mx-auto rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-brand-500 mb-4">
                   <ShieldCheck size={26} />
                 </div>
                 <h2 className="text-xl font-extrabold text-white">Setup already completed</h2>
@@ -211,7 +211,7 @@ export default function AdminSetupPage() {
                 </p>
                 <Link
                   to="/login"
-                  className="mt-6 inline-flex items-center justify-center gap-2 w-full py-4 rounded-xl bg-gradient-to-r from-fuchsia-600 to-pink-500 text-white font-extrabold text-sm uppercase tracking-widest"
+                  className="mt-6 inline-flex items-center justify-center gap-2 w-full py-4 rounded-xl bg-gradient-to-r from-brand-600 to-brand-500 text-white font-extrabold text-sm uppercase tracking-widest"
                 >
                   Go to login
                   <ArrowRight size={18} />
@@ -227,7 +227,7 @@ export default function AdminSetupPage() {
                   <p className="text-sm text-slate-400 mt-2">
                     Create the owner account. We will email you a verification code.
                   </p>
-                  <div className="w-16 h-1 bg-gradient-to-r from-fuchsia-600 to-pink-400 rounded-full mx-auto mt-5" />
+                  <div className="w-16 h-1 bg-gradient-to-r from-brand-600 to-brand-500 rounded-full mx-auto mt-5" />
                 </div>
 
                 {error && (
@@ -279,7 +279,7 @@ export default function AdminSetupPage() {
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-fuchsia-400 transition"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-brand-500 transition"
                       aria-label={showPassword ? 'Hide password' : 'Show password'}
                     >
                       {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
@@ -304,7 +304,7 @@ export default function AdminSetupPage() {
 
                 <p className="mt-6 text-center text-xs text-slate-400">
                   Already have an account?{' '}
-                  <Link to="/login" className="text-fuchsia-400 font-bold hover:underline">
+                  <Link to="/login" className="text-brand-500 font-bold hover:underline">
                     Log in
                   </Link>
                 </p>
@@ -315,7 +315,7 @@ export default function AdminSetupPage() {
             {step === 'otp' && (
               <>
                 <div className="text-center mb-7">
-                  <div className="w-14 h-14 mx-auto rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-fuchsia-400 mb-4">
+                  <div className="w-14 h-14 mx-auto rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-brand-500 mb-4">
                     <Mail size={26} />
                   </div>
                   <h2 className="text-2xl font-extrabold text-white">Check your email</h2>
@@ -380,7 +380,7 @@ export default function AdminSetupPage() {
                     type="button"
                     onClick={resendOtp}
                     disabled={cooldown > 0 || loading}
-                    className="font-bold text-fuchsia-400 hover:text-pink-300 disabled:text-slate-500 disabled:cursor-not-allowed transition"
+                    className="font-bold text-brand-500 hover:text-brand-500 disabled:text-slate-500 disabled:cursor-not-allowed transition"
                   >
                     {cooldown > 0 ? `Resend code in ${cooldown}s` : 'Resend code'}
                   </button>
@@ -401,7 +401,7 @@ export default function AdminSetupPage() {
                 <h2 className="text-xl font-extrabold text-white">Admin account created</h2>
                 <p className="text-sm text-slate-400 mt-2">
                   Welcome, {createdAdmin?.adminName || form.name}. Your admin ID is{' '}
-                  <span className="text-fuchsia-400 font-mono font-bold">
+                  <span className="text-brand-500 font-mono font-bold">
                     {createdAdmin?.adminCode || '—'}
                   </span>
                   .
@@ -412,7 +412,7 @@ export default function AdminSetupPage() {
                 <button
                   type="button"
                   onClick={() => navigate('/login')}
-                  className="mt-6 inline-flex items-center justify-center gap-2 w-full py-4 rounded-xl bg-gradient-to-r from-fuchsia-600 to-pink-500 text-white font-extrabold text-sm uppercase tracking-widest"
+                  className="mt-6 inline-flex items-center justify-center gap-2 w-full py-4 rounded-xl bg-gradient-to-r from-brand-600 to-brand-500 text-white font-extrabold text-sm uppercase tracking-widest"
                 >
                   Go to login
                   <ArrowRight size={18} />

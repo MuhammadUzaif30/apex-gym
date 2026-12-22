@@ -202,7 +202,7 @@ export default function FoodDiaryPage() {
 
         {/* Week chart */}
         <div className="p-5 rounded-2xl bg-[#0d121c] border border-slate-800">
-          <div className="text-sm font-semibold text-white mb-1">Pichle 7 din</div>
+          <div className="text-sm font-semibold text-white mb-1">Last 7 days</div>
           <div className="text-[11px] text-slate-500 mb-4">Tap a day to open its diary.</div>
 
           <div className="relative h-40">
@@ -266,7 +266,7 @@ export default function FoodDiaryPage() {
           <div className="py-6 text-center text-sm text-slate-500">
             No meals saved on this day.{' '}
             <Link to="/calorie-scanner" className="text-brand-500 font-semibold">
-              Calorie Scanner kholein
+              Open the Calorie Scanner
             </Link>
           </div>
         ) : (

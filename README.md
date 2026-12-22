@@ -6,7 +6,7 @@ A modern, production-grade gym management web application built with **Spring Bo
 
 ## 🏋️‍♂️ Highlights & Core Architecture
 
-- **Dark Athletic Gym Aesthetic**: High-contrast slate charcoal (`#0a0d14`, `#111622`), glowing neon accents (Gold `#eab308`, Emerald `#22c55e`, Crimson `#ef4444`, Cyan `#06b6d4`), responsive mobile-first navigation.
+- **Dark Athletic Gym Aesthetic**: High-contrast slate charcoal (`#0a0d14`, `#111622`), accents (brand pink `#ff2d78`, Emerald `#22c55e`, Crimson `#ef4444`, Cyan `#06b6d4`), responsive mobile-first navigation.
 - **Spring Boot 3.2+ Backend**: RESTful APIs, Spring Data MongoDB, BCrypt password hashing, stateless JWT authentication, and CORS security.
 - **MongoDB**: runs in Docker through `docker-compose.yml`. An in-memory server is also available for development (`MONGODB_EMBEDDED_ENABLED=true`, off by default).
 - **Scheduled Automations (`@Scheduled`)**:
@@ -46,6 +46,13 @@ A modern, production-grade gym management web application built with **Spring Bo
 ### A. Auth & Public Pages
 1. **Login Page (`/login`)**: Role-based login via Email or Phone Number with one-click demo role prefill chips.
 2. **Public Walk-in Registration (`/register-member`)**: Quick walk-in enrollment form with auto-formatted phone, plan picker, live month-end clamped expiry preview, and mandatory WhatsApp notification consent. Saves as `Pending` payment.
+
+### Website and standout features
+- **Public site**: home page, 5 programs, coaches, live pricing, blog, contact form, FAQ and legal pages.
+- **Shop** (`/shop`): search, wishlist, cart, cash-on-delivery checkout and order tracking. Prices and stock are checked on the server.
+- **AI Rep Counter** (`/member/rep-counter`), **Achievements** (`/member/achievements`), **Payment History** (`/member/payments`).
+- **Live Gate Screen** (`/admin/gate`), **Smart Insights** (`/admin/insights`), **Shop Orders**, **Messages**, **WhatsApp Log**, **Activity Log**.
+- **Installable app** (PWA). It stores only an offline page, never old data.
 
 ### B. Admin / Owner Portal
 3. **Admin Dashboard (`/admin/dashboard`)**: 6 Top KPI cards, today's/upcoming expiring memberships list, real-time gate attendance feed, and a "Trigger Daily Summary Report" on-demand button.
@@ -128,13 +135,32 @@ npm run dev                      # http://localhost:5173, set API_TARGET if the 
 Run `./start-demo.sh --reset` on the day: expiry and absence dates are relative to the day the data is created.
 Use a normal window for the admin and a private window for the member, so both stay logged in.
 
-1. **Landing page**, then log in with the **Admin / Owner** button.
-2. **Dashboard**: KPI cards, expiring members, then **Generate** today's QR code and copy its token.
-3. **Member window** (John Doe): scan the QR, or paste the token under "Enter QR token manually". The streak goes up.
-4. Back in **Dashboard**: refresh to see John's check-in.
-5. **Red List**: send a reminder, log an outcome. Assisted check-in for Stanley (Members page) removes him from the list.
-6. **Walk-In Registration**: add a member, then **Payments > Mark Paid** and show the receipt.
-7. **Member window**: renew with the simulated Safepay checkout, buy an add-on, Food Diary, BMI Calculator.
-8. **Ask Coach** and **Calorie Scanner**, if the Cohere key is set.
+Practise steps 2 and 3 once with your own webcam: light and distance matter.
+
+1. **Home page**: live numbers from the database, "See it in action", the goal quiz and the plans.
+2. **Live Gate** (admin window, sidebar > Live Gate Screen, full screen). In the member window (John Doe) press
+   **Open Camera to Scan QR**, or copy the code from the gate screen and paste it. The welcome appears on the gate
+   screen at once. Wait 45 seconds and try the old code from another member: it is refused.
+3. **AI Rep Counter** (member window): choose Squats, stand side-on with your whole body in view, do a few, save the set.
+   Then open **Achievements** for badges and the leaderboard.
+4. **Smart Insights** (admin): who is likely to leave and why, busiest hours, revenue. Open "How the score works".
+5. **Red List**: send a reminder and log an outcome. Assisted check-in for Stanley (Members page) removes him from the list.
+   Show the message in the **WhatsApp Log**.
+6. **Shop**: order something as a visitor, move it forward in **Shop Orders**, then show the change on **Track Order**.
+7. **Walk-In Registration**: add a member, then **Payments > Mark Paid** and show the receipt.
+8. If there is time: renew with the simulated Safepay checkout, Food Diary, BMI Calculator, installing the app from the
+   address bar, and **Ask Coach** and **Calorie Scanner** if the Cohere key is set.
+
+### Questions you may be asked
+
+- **How does the Rep Counter work?** Google's MediaPipe model finds 33 body points in each video frame, in the browser.
+  Our code (`frontend/src/lib/repCounter.js`) turns them into a joint angle and counts each full swing down and up.
+  It needs the working joints in view: filming from behind hides the arms and misses reps.
+- **Why can't someone share the gate QR?** It holds a 30-second time window and an HMAC-SHA256 signature made with a
+  secret only the server knows (`GateService.java`). The server refuses old or altered codes, with 10 seconds of grace.
+- **How does the gate screen update without a refresh?** Server-Sent Events: the server pushes each check-in.
+- **Is the risk score AI?** No. It is a points formula with readable reasons (`RiskScore.java`).
+- **What is sample data?** Members, visits and payments are generated by the seeder. Coaches, address and contact
+  details are invented. Photo sources are in `CREDITS.md`.
 
 Payments and WhatsApp messages are simulated. This setup is for local demos: do not put it online as is.

@@ -65,9 +65,9 @@ function VisitsLine({ data }) {
     <div className="pl-7 pb-6 relative">
       <div className="relative h-52 focus:outline-none focus-visible:ring-2 ring-slate-900" tabIndex={0} role="group" aria-label="Visits per day. Use the arrow keys to read each day." onPointerMove={move} onPointerLeave={() => setAt(null)} onKeyDown={key} onBlur={() => setAt(null)}>
         {[0, top / 2, top].map((v) => <div key={v} className="absolute inset-x-0 border-t border-slate-200" style={{ top: `${y(v)}%` }}><span className="absolute right-full mr-2 -translate-y-1/2 text-xs text-slate-600">{v}</span></div>)}
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 w-full h-full overflow-visible" aria-hidden="true">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="wipe-in absolute inset-0 w-full h-full overflow-visible" aria-hidden="true">
           <path d={`${line}L100,100L0,100Z`} fill={PINK} opacity="0.1" />
-          <path d={line} fill="none" stroke={PINK} strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" pathLength="1" className="draw-line" />
+          <path d={line} fill="none" stroke={PINK} strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
         </svg>
         {at != null && (
           <>

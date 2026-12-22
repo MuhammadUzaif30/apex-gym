@@ -92,25 +92,25 @@ export default function LoginPage() {
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30" />
 
       {/* Magenta ambient lighting */}
-      <div className="absolute top-10 left-10 w-72 h-72 bg-fuchsia-600/10 blur-[120px] rounded-full" />
-      <div className="absolute bottom-10 right-10 w-72 h-72 bg-pink-600/10 blur-[120px] rounded-full" />
+      <div className="absolute top-10 left-10 w-72 h-72 bg-brand-600/10 blur-[120px] rounded-full" />
+      <div className="absolute bottom-10 right-10 w-72 h-72 bg-brand-600/10 blur-[120px] rounded-full" />
 
       <div className="relative z-10 min-h-screen max-w-7xl mx-auto px-5 py-10 flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-20">
 
         {/* LEFT: Brand Section */}
         <div className="w-full lg:w-1/2 text-center lg:text-left">
 
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-fuchsia-600 to-pink-400 text-white shadow-xl shadow-fuchsia-600/30 mb-6 transform -rotate-6 hover:rotate-0 transition duration-300">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-brand-600 to-brand-500 text-white shadow-xl shadow-brand-600/30 mb-6 transform -rotate-6 hover:rotate-0 transition duration-300">
             <Dumbbell size={32} />
           </div>
 
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white uppercase leading-tight">
-            APEX<span className="text-fuchsia-500">GYM</span> OS
+            APEX<span className="text-brand-500">GYM</span> OS
           </h1>
 
           <p className="mt-5 text-lg sm:text-xl text-slate-200 max-w-lg mx-auto lg:mx-0">
             Train harder. Stay consistent.{' '}
-            <span className="text-fuchsia-400 font-bold">
+            <span className="text-brand-500 font-bold">
               Never miss a session.
             </span>
           </p>
@@ -119,7 +119,7 @@ export default function LoginPage() {
           <div className="hidden lg:flex flex-col gap-6 mt-12 text-slate-200">
 
             <div className="flex items-center gap-4 group">
-              <span className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 backdrop-blur flex items-center justify-center text-fuchsia-400 group-hover:bg-fuchsia-500/20 group-hover:border-fuchsia-500/40 transition">
+              <span className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 backdrop-blur flex items-center justify-center text-brand-500 group-hover:bg-brand-500/20 group-hover:border-brand-500/40 transition">
                 <Users size={22} />
               </span>
               <span className="text-base">
@@ -128,7 +128,7 @@ export default function LoginPage() {
             </div>
 
             <div className="flex items-center gap-4 group">
-              <span className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 backdrop-blur flex items-center justify-center text-fuchsia-400 group-hover:bg-fuchsia-500/20 group-hover:border-fuchsia-500/40 transition">
+              <span className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 backdrop-blur flex items-center justify-center text-brand-500 group-hover:bg-brand-500/20 group-hover:border-brand-500/40 transition">
                 <Flame size={22} />
               </span>
               <span className="text-base">
@@ -137,7 +137,7 @@ export default function LoginPage() {
             </div>
 
             <div className="flex items-center gap-4 group">
-              <span className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 backdrop-blur flex items-center justify-center text-fuchsia-400 group-hover:bg-fuchsia-500/20 group-hover:border-fuchsia-500/40 transition">
+              <span className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 backdrop-blur flex items-center justify-center text-brand-500 group-hover:bg-brand-500/20 group-hover:border-brand-500/40 transition">
                 <Trophy size={22} />
               </span>
               <span className="text-base">
@@ -151,7 +151,7 @@ export default function LoginPage() {
         {/* RIGHT: Login Card */}
         <div className="w-full max-w-md lg:w-[440px]">
 
-          <div className="bg-[#101010]/85 backdrop-blur-xl border border-white/10 rounded-3xl p-7 sm:p-9 shadow-2xl shadow-black/50 hover:border-fuchsia-500/20 transition duration-300">
+          <div className="bg-[#101010]/85 backdrop-blur-xl border border-white/10 rounded-3xl p-7 sm:p-9 shadow-2xl shadow-black/50 hover:border-brand-500/20 transition duration-300">
 
             <div className="text-center mb-8">
 
@@ -163,7 +163,7 @@ export default function LoginPage() {
                 Use your email or phone number
               </p>
 
-              <div className="w-16 h-1 bg-gradient-to-r from-fuchsia-600 to-pink-400 rounded-full mx-auto mt-5" />
+              <div className="w-16 h-1 bg-gradient-to-r from-brand-600 to-brand-500 rounded-full mx-auto mt-5" />
 
             </div>
 
@@ -171,7 +171,7 @@ export default function LoginPage() {
             {setupRequired && (
               <Link
                 to="/admin-setup"
-                className="mb-5 p-3 rounded-xl bg-fuchsia-500/10 border border-fuchsia-500/30 flex items-center gap-3 text-fuchsia-300 text-sm hover:bg-fuchsia-500/20 transition"
+                className="mb-5 p-3 rounded-xl bg-brand-500/10 border border-brand-500/30 flex items-center gap-3 text-brand-500 text-sm hover:bg-brand-500/20 transition"
               >
                 <ShieldCheck size={18} className="shrink-0" />
                 <span>
@@ -199,7 +199,7 @@ export default function LoginPage() {
                 onChange={(e) => setIdentifier(e.target.value)}
                 placeholder="Phone number or email"
                 autoComplete="username"
-                className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-5 py-4 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-fuchsia-500 focus:ring-2 focus:ring-fuchsia-500/20 transition duration-300"
+                className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-5 py-4 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition duration-300"
               />
 
               <div className="relative">
@@ -211,13 +211,13 @@ export default function LoginPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Password"
                   autoComplete="current-password"
-                  className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-5 py-4 pr-12 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-fuchsia-500 focus:ring-2 focus:ring-fuchsia-500/20 transition duration-300"
+                  className="w-full bg-[#1b1b1b] border border-white/10 rounded-xl px-5 py-4 pr-12 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition duration-300"
                 />
 
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-fuchsia-400 transition"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-brand-500 transition"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
@@ -228,7 +228,7 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={!canSubmit}
-                className="w-full mt-3 py-4 px-5 rounded-xl bg-gradient-to-r from-fuchsia-600 to-pink-500 text-white font-extrabold text-sm uppercase tracking-widest hover:from-fuchsia-500 hover:to-pink-400 hover:shadow-lg hover:shadow-fuchsia-500/25 hover:-translate-y-0.5 focus:outline-none transition duration-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-3"
+                className="w-full mt-3 py-4 px-5 rounded-xl bg-gradient-to-r from-brand-600 to-brand-500 text-white font-extrabold text-sm uppercase tracking-widest hover:from-brand-500 hover:to-brand-500 hover:shadow-lg hover:shadow-brand-500/25 hover:-translate-y-0.5 focus:outline-none transition duration-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-3"
               >
                 {loading ? 'Logging in...' : 'Log in'}
                 {!loading && <ArrowRight size={19} />}
@@ -255,9 +255,9 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={() => fillCredentials('admin@gym.com', 'admin123')}
-                className="p-3 rounded-xl bg-[#1b1b1b] hover:bg-fuchsia-500/10 border border-white/10 hover:border-fuchsia-500/40 text-left transition duration-300 group"
+                className="p-3 rounded-xl bg-[#1b1b1b] hover:bg-brand-500/10 border border-white/10 hover:border-brand-500/40 text-left transition duration-300 group"
               >
-                <div className="flex items-center gap-2 text-fuchsia-400 text-xs font-bold mb-2">
+                <div className="flex items-center gap-2 text-brand-500 text-xs font-bold mb-2">
                   <Shield size={15} />
                   <span>Admin / Owner</span>
                 </div>
@@ -270,9 +270,9 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={() => fillCredentials('john@example.com', 'member123')}
-                className="p-3 rounded-xl bg-[#1b1b1b] hover:bg-pink-500/10 border border-white/10 hover:border-pink-500/40 text-left transition duration-300 group"
+                className="p-3 rounded-xl bg-[#1b1b1b] hover:bg-brand-500/10 border border-white/10 hover:border-brand-500/40 text-left transition duration-300 group"
               >
-                <div className="flex items-center gap-2 text-pink-400 text-xs font-bold mb-2">
+                <div className="flex items-center gap-2 text-brand-500 text-xs font-bold mb-2">
                   <User size={15} />
                   <span>Gym Member</span>
                 </div>
@@ -291,7 +291,7 @@ export default function LoginPage() {
 
               <Link
                 to="/register-member"
-                className="text-fuchsia-400 font-bold hover:text-pink-300 hover:underline transition"
+                className="text-brand-500 font-bold hover:text-brand-500 hover:underline transition"
               >
                 Register New Member Walk-In
               </Link>

@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import api from '../api/client';
+import { useAuth } from '../context/AuthContext';
 import { UserPlus, Calendar, Phone, Mail, Award, CheckCircle2, AlertCircle, ArrowLeft, ShieldCheck, Sparkles } from 'lucide-react';
 
 export default function RegisterMemberPage() {
+  const { isAdmin } = useAuth();
   const navigate = useNavigate();
 
   const [plans, setPlans] = useState([]);
@@ -128,14 +130,14 @@ export default function RegisterMemberPage() {
         {/* Header navigation */}
         <div className="flex items-center justify-between mb-6">
           <Link
-            to="/login"
+            to={isAdmin ? '/admin/dashboard' : '/'}
             className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white transition"
           >
             <ArrowLeft size={16} />
-            <span>Back to Portal Login</span>
+            <span>{isAdmin ? 'Back to dashboard' : 'Back to website'}</span>
           </Link>
           <span className="px-2.5 py-1 text-[11px] font-bold rounded-full bg-brand-500/10 text-brand-500 border border-brand-500/30">
-            Front-Desk Walk-In Mode
+            {isAdmin ? 'Front desk' : 'Online registration'}
           </span>
         </div>
 
@@ -148,9 +150,10 @@ export default function RegisterMemberPage() {
               <div className="w-16 h-16 rounded-2xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 mx-auto flex items-center justify-center mb-4">
                 <CheckCircle2 size={36} />
               </div>
-              <h3 className="text-2xl font-black text-white uppercase">Walk-In Member Enrolled!</h3>
+              <h3 className="text-2xl font-black text-white uppercase">{isAdmin ? 'Walk-In Member Enrolled!' : 'Welcome to Apex!'}</h3>
               <p className="mt-2 text-sm text-slate-400 max-w-md mx-auto">
-                Member profile created with status <span className="text-amber-400 font-bold">Payment Pending</span>.
+                {isAdmin ? 'Member profile created with status ' : 'Your account is ready. Pay at the front desk to activate your membership. Status: '}
+                <span className="text-amber-400 font-bold">Payment Pending</span>.
               </p>
 
               <div className="mt-6 p-4 rounded-2xl bg-slate-900 border border-slate-800 max-w-sm mx-auto text-left space-y-2 text-sm">
@@ -162,10 +165,12 @@ export default function RegisterMemberPage() {
                   <span className="text-slate-400">Member ID / Code:</span>
                   <span className="font-mono font-bold text-brand-500">{successResult.memberCode}</span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-400">Default Password:</span>
-                  <span className="font-mono text-slate-300">member123</span>
-                </div>
+                {isAdmin && (
+                  <div className="flex justify-between">
+                    <span className="text-slate-400">Default Password:</span>
+                    <span className="font-mono text-slate-300">member123</span>
+                  </div>
+                )}
                 <div className="flex justify-between">
                   <span className="text-slate-400">Payment Status:</span>
                   <span className="px-2 py-0.5 text-xs font-bold rounded bg-amber-500/20 text-amber-400">Pending</span>
@@ -173,7 +178,7 @@ export default function RegisterMemberPage() {
               </div>
 
               <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-                <button
+                {isAdmin && <button
                   onClick={() => {
                     setSuccessResult(null);
                     setFormData({
@@ -191,12 +196,12 @@ export default function RegisterMemberPage() {
                   className="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 font-semibold text-xs uppercase tracking-wider text-white transition"
                 >
                   Enroll Another Member
-                </button>
+                </button>}
                 <Link
-                  to="/admin/payments"
+                  to={isAdmin ? '/admin/payments' : '/login'}
                   className="px-5 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 font-bold text-xs uppercase tracking-wider text-white transition"
                 >
-                  Go to Payments Ledger to Mark Paid
+                  {isAdmin ? 'Go to Payments Ledger to Mark Paid' : 'Log in to your account'}
                 </Link>
               </div>
             </div>
@@ -208,8 +213,8 @@ export default function RegisterMemberPage() {
                     <UserPlus size={22} />
                   </div>
                   <div>
-                    <h2 className="text-2xl font-black text-white tracking-tight">Front-Desk Walk-In Registration</h2>
-                    <p className="text-xs text-slate-400">Enroll new walk-in member with immediate plan assignment</p>
+                    <h2 className="text-2xl font-black text-white tracking-tight">{isAdmin ? 'Front-Desk Walk-In Registration' : 'Join Apex Gym'}</h2>
+                    <p className="text-xs text-slate-400">{isAdmin ? 'Enroll new walk-in member with immediate plan assignment' : 'Choose a plan now and pay at the front desk'}</p>
                   </div>
                 </div>
               </div>
@@ -273,6 +278,23 @@ export default function RegisterMemberPage() {
                     </div>
                   </div>
                 </div>
+
+                {!isAdmin && (
+                  <div>
+                    <label htmlFor="join-password" className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Choose a password *</label>
+                    <input
+                      id="join-password"
+                      type="password"
+                      required
+                      minLength={8}
+                      autoComplete="new-password"
+                      placeholder="At least 8 characters"
+                      value={formData.password === 'member123' ? '' : formData.password}
+                      onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                      className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-500"
+                    />
+                  </div>
+                )}
 
                 {/* Plan Selection */}
                 <div>
@@ -372,7 +394,7 @@ export default function RegisterMemberPage() {
                   disabled={submitting}
                   className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-brand-500 to-brand-500 text-white font-black text-sm uppercase tracking-wider hover:from-brand-600 hover:to-brand-600 focus:outline-none shadow-xl shadow-brand-500/20 transition disabled:opacity-50 flex items-center justify-center gap-2"
                 >
-                  {submitting ? 'Registering Walk-In...' : `Enroll Member (Pending Fee: $${formData.fee.toFixed(2)})`}
+                  {submitting ? 'Registering...' : isAdmin ? `Enroll Member (Pending Fee: $${formData.fee.toFixed(2)})` : `Join now, pay $${formData.fee.toFixed(2)} at the desk`}
                 </button>
               </form>
             </>

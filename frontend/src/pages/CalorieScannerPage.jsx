@@ -174,7 +174,7 @@ export default function CalorieScannerPage() {
               <div className="h-64 flex flex-col items-center justify-center text-slate-500 text-sm text-center px-4">
                 <Camera size={36} className="mb-3 opacity-50" />
                 Tap here to take or choose a photo
-                <span className="text-[11px] mt-1 text-slate-600">JPG, PNG or WEBP</span>
+                <span className="text-[11px] mt-1 text-slate-400">JPG, PNG or WEBP</span>
               </div>
             )}
           </label>
