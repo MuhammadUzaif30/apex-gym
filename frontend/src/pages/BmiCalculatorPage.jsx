@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import { Calculator, RotateCcw, Activity } from 'lucide-react';
 
 const CATEGORIES = [
-  { key: 'under', label: 'Underweight', min: 0, max: 18.5, color: 'text-sky-400', bar: 'bg-sky-400', tip: 'Aap ka weight normal se kam hai. Balanced diet aur strength training se healthy weight gain karein.' },
-  { key: 'normal', label: 'Normal', min: 18.5, max: 25, color: 'text-emerald-400', bar: 'bg-emerald-400', tip: 'Bohat acha! Aap healthy weight range mein hain. Isi routine ko barqarar rakhein.' },
-  { key: 'over', label: 'Overweight', min: 25, max: 30, color: 'text-yellow-400', bar: 'bg-yellow-400', tip: 'Aap ka weight thoda zyada hai. Cardio, regular workout aur diet control se behtar ho sakta hai.' },
-  { key: 'obese', label: 'Obese', min: 30, max: 100, color: 'text-red-400', bar: 'bg-red-400', tip: 'BMI kaafi zyada hai. Apne trainer ya doctor se diet/workout plan ke liye mashwara karein.' },
+  { key: 'under', label: 'Underweight', min: 0, max: 18.5, color: 'text-sky-400', bar: 'bg-sky-400', tip: 'Your weight is below the normal range. A balanced diet and strength training can help you gain in a healthy way.' },
+  { key: 'normal', label: 'Normal', min: 18.5, max: 25, color: 'text-emerald-400', bar: 'bg-emerald-400', tip: 'Well done. You are in the healthy range. Keep up your routine.' },
+  { key: 'over', label: 'Overweight', min: 25, max: 30, color: 'text-amber-400', bar: 'bg-amber-400', tip: 'Your weight is a little above the normal range. Cardio, regular training and a balanced diet can help.' },
+  { key: 'obese', label: 'Obese', min: 30, max: 100, color: 'text-red-400', bar: 'bg-red-400', tip: 'Your BMI is high. Ask your doctor or trainer about a food and training plan.' },
 ];
 
 function getCategory(bmi) {
@@ -101,18 +101,18 @@ export default function BmiCalculatorPage() {
     unit === 'metric' ? `${kg.toFixed(1)} kg` : `${(kg / 0.45359237).toFixed(1)} lbs`;
 
   const inputClass =
-    'w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-yellow-500 focus:ring-1 focus:ring-yellow-500 transition';
+    'w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition';
 
   return (
     <div className="max-w-3xl mx-auto">
       {/* Header */}
       <div className="flex items-center gap-3 mb-6">
-        <div className="w-11 h-11 rounded-xl bg-yellow-500/10 border border-yellow-500/30 flex items-center justify-center text-yellow-400">
+        <div className="w-11 h-11 rounded-xl bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-500">
           <Calculator size={22} />
         </div>
         <div>
           <h1 className="text-xl font-bold text-slate-900">BMI Calculator</h1>
-          <p className="text-xs text-slate-400">Body Mass Index calculate karein aur apni fitness category jaanein.</p>
+          <p className="text-xs text-slate-600">Calculate your Body Mass Index and see your category.</p>
         </div>
       </div>
 
@@ -128,7 +128,7 @@ export default function BmiCalculatorPage() {
               type="button"
               onClick={() => switchUnit('metric')}
               className={`flex-1 py-2 text-xs font-bold rounded-lg transition ${
-                unit === 'metric' ? 'bg-yellow-500 text-black' : 'text-slate-400 hover:text-white'
+                unit === 'metric' ? 'bg-brand-500 text-white' : 'text-slate-400 hover:text-white'
               }`}
             >
               Metric (cm / kg)
@@ -137,7 +137,7 @@ export default function BmiCalculatorPage() {
               type="button"
               onClick={() => switchUnit('imperial')}
               className={`flex-1 py-2 text-xs font-bold rounded-lg transition ${
-                unit === 'imperial' ? 'bg-yellow-500 text-black' : 'text-slate-400 hover:text-white'
+                unit === 'imperial' ? 'bg-brand-500 text-white' : 'text-slate-400 hover:text-white'
               }`}
             >
               Imperial (ft / lbs)
@@ -208,7 +208,7 @@ export default function BmiCalculatorPage() {
           <div className="flex gap-3 pt-1">
             <button
               type="submit"
-              className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-yellow-500 text-black text-sm font-bold hover:bg-yellow-400 transition shadow-lg shadow-yellow-500/10"
+              className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-brand-500 text-white text-sm font-bold hover:bg-brand-600 transition shadow-lg shadow-brand-500/10"
             >
               <Activity size={16} />
               Calculate BMI
@@ -229,7 +229,7 @@ export default function BmiCalculatorPage() {
           {!result ? (
             <div className="text-center text-slate-500 text-sm py-10">
               <Calculator size={36} className="mx-auto mb-3 opacity-40" />
-              Height aur weight enter karke <span className="text-yellow-400 font-semibold">Calculate BMI</span> dabayein.
+              Enter your height and weight, then press <span className="text-brand-500 font-semibold">Calculate BMI</span>.
             </div>
           ) : (
             <div>
@@ -244,7 +244,7 @@ export default function BmiCalculatorPage() {
                 <div className="relative h-3 rounded-full overflow-hidden flex">
                   <div className="bg-sky-400" style={{ width: '28.3%' }} />
                   <div className="bg-emerald-400" style={{ width: '21.7%' }} />
-                  <div className="bg-yellow-400" style={{ width: '16.7%' }} />
+                  <div className="bg-brand-500" style={{ width: '16.7%' }} />
                   <div className="bg-red-400 flex-1" />
                 </div>
                 <div className="relative h-4">
@@ -285,7 +285,7 @@ export default function BmiCalculatorPage() {
             <div
               key={c.key}
               className={`p-3 rounded-xl bg-slate-900/80 border ${
-                result && result.category.key === c.key ? 'border-yellow-500' : 'border-slate-800'
+                result && result.category.key === c.key ? 'border-brand-500' : 'border-slate-800'
               }`}
             >
               <div className={`text-xs font-bold ${c.color}`}>{c.label}</div>
@@ -299,7 +299,7 @@ export default function BmiCalculatorPage() {
           ))}
         </div>
         <p className="text-[11px] text-slate-500 mt-3">
-          Note: BMI sirf ek andaza hai. Muscular body walon ke liye result zyada aa sakta hai. Behtar guidance ke liye apne trainer se baat karein.
+          Note: BMI is only an estimate, and it can read high for muscular people. Talk to your trainer for better guidance.
         </p>
       </div>
     </div>

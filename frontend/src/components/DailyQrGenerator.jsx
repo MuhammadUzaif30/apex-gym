@@ -152,7 +152,7 @@ export default function DailyQrGenerator() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-800 pb-4">
         <div>
           <h2 className="text-xl font-black text-white uppercase tracking-tight flex items-center gap-2">
-            <QrCode className="text-yellow-400" size={24} />
+            <QrCode className="text-brand-500" size={24} />
             <span>Daily QR Attendance</span>
           </h2>
           <p className="text-slate-400 text-xs mt-1">
@@ -160,7 +160,7 @@ export default function DailyQrGenerator() {
           </p>
         </div>
         <div className="text-right text-xs text-slate-500">
-          <div className="text-yellow-400 font-mono font-bold">
+          <div className="text-brand-500 font-mono font-bold">
             {new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
           </div>
         </div>
@@ -192,12 +192,12 @@ export default function DailyQrGenerator() {
 
           {loading ? (
             <div className="flex flex-col items-center gap-3 py-16 text-slate-500">
-              <Loader2 size={36} className="animate-spin text-yellow-400" />
+              <Loader2 size={36} className="animate-spin text-brand-500" />
               <span className="text-sm">Loading QR code...</span>
             </div>
           ) : qrData ? (
             <>
-              <div ref={svgRef} className="p-5 bg-white rounded-2xl shadow-2xl shadow-yellow-500/5">
+              <div ref={svgRef} className="p-5 bg-white rounded-2xl shadow-2xl shadow-brand-500/5">
                 <QRCodeSVG value={qrData.qrToken} size={220} level="H" includeMargin={true} />
               </div>
 
@@ -208,7 +208,7 @@ export default function DailyQrGenerator() {
                   <button
                     onClick={copyToken}
                     title="Copy Token"
-                    className="p-1 rounded hover:bg-slate-800 text-yellow-400 shrink-0"
+                    className="p-1 rounded hover:bg-slate-800 text-brand-500 shrink-0"
                   >
                     <Copy size={14} />
                   </button>
@@ -246,7 +246,7 @@ export default function DailyQrGenerator() {
           <button
             onClick={generateQr}
             disabled={generating}
-            className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-yellow-500 hover:bg-yellow-400 disabled:opacity-60 disabled:cursor-not-allowed text-black font-black text-xs uppercase tracking-wider transition-all shadow-lg shadow-yellow-500/20"
+            className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-brand-500 hover:bg-brand-600 disabled:opacity-60 disabled:cursor-not-allowed text-white font-black text-xs uppercase tracking-wider transition-all shadow-lg shadow-brand-500/20"
           >
             {generating ? (
               <>
@@ -274,11 +274,11 @@ export default function DailyQrGenerator() {
         <div className="bg-[#111622] rounded-3xl border border-slate-800/80 p-6 flex flex-col gap-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Users size={18} className="text-yellow-400" />
+              <Users size={18} className="text-brand-500" />
               <span className="text-xs font-bold uppercase tracking-wider text-slate-300">Today's QR Check-ins</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-1 text-xs font-bold rounded-full bg-yellow-500/20 text-yellow-400 border border-yellow-500/30">
+              <span className="px-2.5 py-1 text-xs font-bold rounded-full bg-brand-500/20 text-brand-500 border border-brand-500/30">
                 {checkins.length}
               </span>
               <button
@@ -295,7 +295,7 @@ export default function DailyQrGenerator() {
           <div className="flex-1 overflow-y-auto max-h-[420px] space-y-2 pr-1">
             {checkinsLoading && checkins.length === 0 ? (
               <div className="flex items-center justify-center py-12 text-slate-600">
-                <Loader2 size={24} className="animate-spin text-yellow-400/50" />
+                <Loader2 size={24} className="animate-spin text-brand-500/50" />
               </div>
             ) : checkins.length === 0 ? (
               <div className="flex flex-col items-center gap-2 py-12 text-center">
@@ -310,7 +310,7 @@ export default function DailyQrGenerator() {
                   className="flex items-center justify-between px-4 py-3 rounded-xl bg-slate-900/60 border border-slate-800/60 hover:border-slate-700/60 transition-all"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-yellow-500/20 border border-yellow-500/30 flex items-center justify-center text-yellow-400 text-xs font-bold">
+                    <div className="w-8 h-8 rounded-full bg-brand-500/20 border border-brand-500/30 flex items-center justify-center text-brand-500 text-xs font-bold">
                       {(c.memberName || '?')[0].toUpperCase()}
                     </div>
                     <div>

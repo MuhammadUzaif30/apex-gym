@@ -74,7 +74,7 @@ export default function EditProfilePage() {
         data.append('profileImage', profileImage);
       }
 
-      // axios FormData ke liye Content-Type (boundary ke saath) khud set kar deta hai
+      // axios sets the Content-Type (with boundary) for FormData itself
       const res = await api.put('/api/auth/profile', data);
       const result = res.data;
 
@@ -113,7 +113,7 @@ export default function EditProfilePage() {
 
       <form onSubmit={handleSubmit} className="bg-[#111622] border border-slate-800 rounded-2xl p-6 lg:p-8 space-y-6 shadow-xl">
         <div className="flex items-center gap-6 pb-6 border-b border-slate-800">
-          <div className="relative w-20 h-20 rounded-2xl bg-slate-800 border-2 border-slate-700 overflow-hidden flex items-center justify-center text-yellow-400">
+          <div className="relative w-20 h-20 rounded-2xl bg-slate-800 border-2 border-slate-700 overflow-hidden flex items-center justify-center text-brand-500">
             {previewImage ? (
               <img src={previewImage} alt="Profile" className="w-full h-full object-cover" />
             ) : (
@@ -141,7 +141,7 @@ export default function EditProfilePage() {
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
-                className="w-full bg-[#0a0d14] border border-slate-800 rounded-xl px-10 py-2.5 text-white text-sm focus:outline-none focus:border-yellow-500 transition"
+                className="w-full bg-[#0a0d14] border border-slate-800 rounded-xl px-10 py-2.5 text-white text-sm focus:outline-none focus:border-brand-500 transition"
                 required
               />
             </div>
@@ -156,7 +156,7 @@ export default function EditProfilePage() {
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                className="w-full bg-[#0a0d14] border border-slate-800 rounded-xl px-10 py-2.5 text-white text-sm focus:outline-none focus:border-yellow-500 transition"
+                className="w-full bg-[#0a0d14] border border-slate-800 rounded-xl px-10 py-2.5 text-white text-sm focus:outline-none focus:border-brand-500 transition"
                 required
               />
             </div>
@@ -171,7 +171,7 @@ export default function EditProfilePage() {
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
-                className="w-full bg-[#0a0d14] border border-slate-800 rounded-xl px-10 py-2.5 text-white text-sm focus:outline-none focus:border-yellow-500 transition"
+                className="w-full bg-[#0a0d14] border border-slate-800 rounded-xl px-10 py-2.5 text-white text-sm focus:outline-none focus:border-brand-500 transition"
                 required
               />
             </div>
@@ -190,7 +190,7 @@ export default function EditProfilePage() {
                 autoComplete="new-password"
                 value={formData.password}
                 onChange={handleChange}
-                className="w-full bg-[#0a0d14] border border-slate-800 rounded-xl px-10 py-2.5 text-white text-sm focus:outline-none focus:border-yellow-500 transition"
+                className="w-full bg-[#0a0d14] border border-slate-800 rounded-xl px-10 py-2.5 text-white text-sm focus:outline-none focus:border-brand-500 transition"
               />
             </div>
           </div>
@@ -205,7 +205,7 @@ export default function EditProfilePage() {
                 placeholder={'e.g. 5\'11" or 180 cm'}
                 value={formData.height}
                 onChange={handleChange}
-                className="w-full bg-[#0a0d14] border border-slate-800 rounded-xl px-10 py-2.5 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-yellow-500 transition"
+                className="w-full bg-[#0a0d14] border border-slate-800 rounded-xl px-10 py-2.5 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-brand-500 transition"
               />
             </div>
           </div>
@@ -220,7 +220,7 @@ export default function EditProfilePage() {
                 placeholder="e.g. 75 kg"
                 value={formData.weight}
                 onChange={handleChange}
-                className="w-full bg-[#0a0d14] border border-slate-800 rounded-xl px-10 py-2.5 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-yellow-500 transition"
+                className="w-full bg-[#0a0d14] border border-slate-800 rounded-xl px-10 py-2.5 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-brand-500 transition"
               />
             </div>
           </div>
@@ -230,7 +230,7 @@ export default function EditProfilePage() {
           <button
             type="submit"
             disabled={loading}
-            className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-yellow-500 hover:bg-yellow-400 text-black font-bold text-sm transition shadow-lg shadow-yellow-500/20 disabled:opacity-50"
+            className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm transition shadow-lg shadow-brand-500/20 disabled:opacity-50"
           >
             <Save size={18} />
             <span>{loading ? 'Saving Changes...' : 'Save Changes'}</span>

@@ -18,6 +18,7 @@ export default function Navbar({ onToggleSidebar, isSidebarOpen }) {
     <header className="sticky top-0 z-30 h-16 bg-[#14161b]/95 backdrop-blur-md border-b border-white/10 px-4 lg:px-8 flex items-center justify-between">
       <div className="flex items-center gap-3">
         <button
+          aria-label="Toggle menu"
           onClick={onToggleSidebar}
           className="p-2 text-slate-300 hover:text-white rounded-lg lg:hidden hover:bg-white/10 transition"
         >
@@ -43,9 +44,9 @@ export default function Navbar({ onToggleSidebar, isSidebarOpen }) {
       </div>
 
       <div className="flex items-center gap-3">
-        <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-medium">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span>WhatsApp Cloud API Active</span>
+        <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/15 text-slate-300 text-xs font-medium">
+          <span className="w-2 h-2 rounded-full bg-slate-400"></span>
+          <span>WhatsApp: simulated</span>
         </div>
 
         {user && (

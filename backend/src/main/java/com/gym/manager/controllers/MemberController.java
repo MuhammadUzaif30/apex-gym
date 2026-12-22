@@ -1,5 +1,6 @@
 package com.gym.manager.controllers;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import com.gym.manager.dto.PauseMembershipRequest;
 import com.gym.manager.dto.RegisterMemberRequest;
 import com.gym.manager.models.Member;
@@ -53,6 +54,7 @@ public class MemberController {
      * Member / Admin: get single profile
      */
     @GetMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN') or #id == authentication.details['memberId']")
     public ResponseEntity<?> getMemberProfile(@PathVariable String id) {
         try {
             return ResponseEntity.ok(memberService.getMemberProfile(id));
@@ -98,6 +100,7 @@ public class MemberController {
     }
 
     @PutMapping("/{id}/consent")
+    @PreAuthorize("hasRole('ADMIN') or #id == authentication.details['memberId']")
     public ResponseEntity<?> updateConsent(@PathVariable String id, @RequestBody Map<String, Boolean> payload) {
         Boolean consent = payload.get("consentGiven");
         if (consent == null) {

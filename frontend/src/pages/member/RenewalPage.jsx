@@ -86,9 +86,9 @@ export default function RenewalPage() {
       <div className="pb-4 border-b border-slate-800">
         <h1 className="text-3xl font-black text-slate-900 tracking-tight uppercase flex items-center gap-3">
           <span>Membership</span>
-          <span className="text-yellow-400">Renewal</span>
+          <span className="text-brand-500">Renewal</span>
         </h1>
-        <p className="text-xs text-slate-400 mt-1">
+        <p className="text-xs text-slate-600 mt-1">
           Lock in uninterrupted gate turnstile access and continuous workout streak progress via Safepay
         </p>
       </div>
@@ -101,7 +101,7 @@ export default function RenewalPage() {
       }`}>
         <div className="flex items-center gap-4">
           <div className={`p-3 rounded-2xl ${
-            isExpired ? 'bg-red-500/20 text-red-400' : 'bg-yellow-500/10 text-yellow-400'
+            isExpired ? 'bg-red-500/20 text-red-400' : 'bg-brand-500/10 text-brand-500'
           }`}>
             <Clock size={24} />
           </div>
@@ -118,7 +118,7 @@ export default function RenewalPage() {
               </span>
             </div>
             <div className="text-xs text-slate-400 mt-0.5">
-              Valid until: <strong className={isExpired ? 'text-red-400' : 'text-yellow-400'}>{membership?.expiryDate || 'N/A'}</strong>
+              Valid until: <strong className={isExpired ? 'text-red-400' : 'text-brand-500'}>{membership?.expiryDate || 'N/A'}</strong>
               {!isExpired && profile?.daysRemaining !== undefined && (
                 <span className="ml-2 font-mono text-emerald-400">({profile.daysRemaining} days remaining)</span>
               )}
@@ -139,7 +139,7 @@ export default function RenewalPage() {
         </h2>
 
         {loading ? (
-          <div className="text-xs text-slate-400">Loading renewal tiers...</div>
+          <div className="text-xs text-slate-600">Loading renewal tiers...</div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {plans.map((p) => {
@@ -150,7 +150,7 @@ export default function RenewalPage() {
                   onClick={() => setSelectedPlan(p)}
                   className={`p-6 rounded-3xl border cursor-pointer transition flex flex-col justify-between relative shadow-xl ${
                     isSelected
-                      ? 'bg-[#151c2b] border-yellow-500 shadow-yellow-500/10 scale-[1.02]'
+                      ? 'bg-[#151c2b] border-brand-500 shadow-brand-500/10 scale-[1.02]'
                       : 'bg-[#111622] border-slate-800 hover:border-slate-700'
                   }`}
                 >
@@ -167,7 +167,7 @@ export default function RenewalPage() {
                     <h3 className="text-xl font-black text-white mb-3">{p.name}</h3>
 
                     <div className="mb-4">
-                      <span className="text-3xl font-black text-yellow-400">${p.effectivePrice.toFixed(2)}</span>
+                      <span className="text-3xl font-black text-brand-500">${p.effectivePrice.toFixed(2)}</span>
                       {p.discount > 0 && (
                         <span className="text-xs text-slate-500 line-through ml-2 font-semibold">
                           ${p.price.toFixed(2)}
@@ -178,7 +178,7 @@ export default function RenewalPage() {
                     <ul className="space-y-2 text-xs text-slate-300 mb-6">
                       {p.benefits?.map((b, i) => (
                         <li key={i} className="flex items-center gap-2">
-                          <CheckCircle2 size={14} className="text-yellow-400 shrink-0" />
+                          <CheckCircle2 size={14} className="text-brand-500 shrink-0" />
                           <span>{b}</span>
                         </li>
                       ))}
@@ -189,7 +189,7 @@ export default function RenewalPage() {
                     type="button"
                     className={`w-full py-3 rounded-xl font-extrabold text-xs uppercase tracking-wider transition ${
                       isSelected
-                        ? 'bg-yellow-500 text-black shadow-lg shadow-yellow-500/20'
+                        ? 'bg-brand-500 text-white shadow-lg shadow-brand-500/20'
                         : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
                     }`}
                   >
@@ -219,7 +219,7 @@ export default function RenewalPage() {
 
           <button
             onClick={() => setPaymentGatewayModal(true)}
-            className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-yellow-500 to-amber-400 text-black font-black text-sm uppercase tracking-wider hover:from-yellow-400 hover:to-amber-300 shadow-xl shadow-yellow-500/20 transition flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-brand-500 to-brand-500 text-white font-black text-sm uppercase tracking-wider hover:from-brand-600 hover:to-brand-600 shadow-xl shadow-brand-500/20 transition flex items-center justify-center gap-2"
           >
             <CreditCard size={18} />
             <span>Pay with Safepay</span>
@@ -267,7 +267,7 @@ export default function RenewalPage() {
               </div>
               <div className="flex justify-between pt-2 border-t border-slate-800 text-sm">
                 <span className="font-bold text-slate-300 uppercase">Amount Due:</span>
-                <span className="font-black text-yellow-400">${selectedPlan.effectivePrice.toFixed(2)}</span>
+                <span className="font-black text-brand-500">${selectedPlan.effectivePrice.toFixed(2)}</span>
               </div>
             </div>
 
@@ -299,7 +299,7 @@ export default function RenewalPage() {
       {/* Printable Receipt Modal */}
       {receiptModal && (
         <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#111622] border border-yellow-500/40 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl relative text-slate-200">
+          <div className="bg-[#111622] border border-brand-500/40 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl relative text-slate-200">
             <div className="text-center pb-4 border-b border-slate-800">
               <span className="text-xs uppercase font-extrabold text-emerald-400 tracking-widest block flex items-center justify-center gap-1.5 mb-1">
                 <CheckCircle2 size={16} />
@@ -312,7 +312,7 @@ export default function RenewalPage() {
             <div className="py-4 space-y-2.5 text-xs">
               <div className="flex justify-between">
                 <span className="text-slate-400">Receipt No:</span>
-                <span className="font-mono font-bold text-yellow-400">{receiptModal.receiptId}</span>
+                <span className="font-mono font-bold text-brand-500">{receiptModal.receiptId}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-400">Plan Extended:</span>
@@ -341,7 +341,7 @@ export default function RenewalPage() {
               </button>
               <button
                 onClick={() => window.print()}
-                className="w-1/2 py-2.5 rounded-xl bg-yellow-500 text-black font-extrabold text-xs uppercase hover:bg-yellow-400 transition flex items-center justify-center gap-1.5"
+                className="w-1/2 py-2.5 rounded-xl bg-brand-500 text-white font-extrabold text-xs uppercase hover:bg-brand-600 transition flex items-center justify-center gap-1.5"
               >
                 <Printer size={15} />
                 <span>Print Receipt</span>

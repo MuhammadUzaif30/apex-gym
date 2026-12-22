@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../../api/client';
+import { CountUp, errorText, toast } from '../../components/ui';
 import DailyQrGenerator from '../../components/DailyQrGenerator';
 import {
   Users,
@@ -22,7 +23,6 @@ export default function AdminDashboardPage() {
   const [loading, setLoading] = useState(true);
   const [triggeringReport, setTriggeringReport] = useState(false);
   const [reportModalData, setReportModalData] = useState(null);
-  const [whatsappToast, setWhatsappToast] = useState('');
 
   const fetchDashboardData = () => {
     setLoading(true);
@@ -43,21 +43,25 @@ export default function AdminDashboardPage() {
       setReportModalData(res.data);
       fetchDashboardData();
     } catch (err) {
-      alert('Failed to trigger daily report: ' + (err.response?.data?.error || err.message));
+      toast.error('Failed to trigger daily report: ' + (err.response?.data?.error || err.message));
     } finally {
       setTriggeringReport(false);
     }
   };
 
-  const handleSendReminder = async (phone, memberName) => {
-    setWhatsappToast(`Simulated WhatsApp alert dispatched to ${memberName} (${phone})!`);
-    setTimeout(() => setWhatsappToast(''), 4000);
+  const handleSendReminder = async (memberId, memberName) => {
+    try {
+      await api.post(`/api/insights/expiry-reminder/${memberId}`);
+      toast(`Reminder for ${memberName} written to the WhatsApp log (simulated).`);
+    } catch (err) {
+      toast.error(errorText(err));
+    }
   };
 
   if (loading && !data) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="w-10 h-10 border-4 border-yellow-500 border-t-transparent rounded-full animate-spin"></div>
+        <div className="w-10 h-10 border-4 border-brand-500 border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -68,31 +72,26 @@ export default function AdminDashboardPage() {
 
   return (
     <div className="space-y-8">
-      {/* Toast banner */}
-      {whatsappToast && (
-        <div className="fixed bottom-6 right-6 z-50 p-4 rounded-2xl bg-emerald-500 text-black font-extrabold text-sm shadow-2xl flex items-center gap-3 animate-bounce">
-          <CheckCircle2 size={20} />
-          <span>{whatsappToast}</span>
-        </div>
-      )}
-
       {/* Top Banner / Actions Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-800">
         <div>
           <h1 className="text-3xl font-black tracking-tight text-slate-900 uppercase flex items-center gap-3">
             <span>Admin</span>
-            <span className="text-yellow-400">Dashboard</span>
+            <span className="text-brand-500">Dashboard</span>
           </h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-slate-600 mt-1">
             Real-time gym occupancy, retention signals, and daily automated cron monitor
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <Link to="/admin/gate" className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-brand-500 text-white font-extrabold text-xs uppercase tracking-wider transition flex items-center gap-2">
+            <QrCode size={15} /> Open Live Gate
+          </Link>
           <button
             onClick={handleTriggerSummaryReport}
             disabled={triggeringReport}
-            className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-yellow-500 to-amber-400 text-black font-extrabold text-xs uppercase tracking-wider hover:from-yellow-400 hover:to-amber-300 shadow-lg shadow-yellow-500/20 transition disabled:opacity-50 flex items-center gap-2"
+            className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-brand-500 to-brand-500 text-white font-extrabold text-xs uppercase tracking-wider hover:from-brand-600 hover:to-brand-600 shadow-lg shadow-brand-500/20 transition disabled:opacity-50 flex items-center gap-2"
           >
             {triggeringReport ? (
               <div className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin"></div>
@@ -111,7 +110,7 @@ export default function AdminDashboardPage() {
             <span className="text-[11px] font-bold uppercase tracking-wider">Total Members</span>
             <Users size={16} className="text-blue-400" />
           </div>
-          <div className="text-2xl font-black text-white">{kpi.totalMembers ?? '—'}</div>
+          <div className="text-2xl font-black text-white"><CountUp value={kpi.totalMembers} /></div>
           <div className="text-[10px] text-slate-500 mt-1">Enrolled in database</div>
         </div>
 
@@ -120,7 +119,7 @@ export default function AdminDashboardPage() {
             <span className="text-[11px] font-bold uppercase tracking-wider">Active Members</span>
             <UserCheck size={16} className="text-emerald-400" />
           </div>
-          <div className="text-2xl font-black text-emerald-400">{kpi.activeMembers ?? '—'}</div>
+          <div className="text-2xl font-black text-emerald-400"><CountUp value={kpi.activeMembers} /></div>
           <div className="text-[10px] text-slate-500 mt-1">Valid gate access</div>
         </div>
 
@@ -129,7 +128,7 @@ export default function AdminDashboardPage() {
             <span className="text-[11px] font-bold uppercase tracking-wider">Expired</span>
             <UserX size={16} className="text-red-400" />
           </div>
-          <div className="text-2xl font-black text-red-400">{kpi.expiredMembers ?? '—'}</div>
+          <div className="text-2xl font-black text-red-400"><CountUp value={kpi.expiredMembers} /></div>
           <div className="text-[10px] text-slate-500 mt-1">Needs renewal</div>
         </div>
 
@@ -142,7 +141,7 @@ export default function AdminDashboardPage() {
             <CreditCard size={16} className="text-amber-400" />
           </div>
           <div className="text-2xl font-black text-amber-400 flex items-center justify-between">
-            <span>{kpi.pendingPayments ?? '—'}</span>
+            <span><CountUp value={kpi.pendingPayments} /></span>
             <ArrowUpRight size={16} className="opacity-0 group-hover:opacity-100 transition" />
           </div>
           <div className="text-[10px] text-slate-500 mt-1">Click to mark paid</div>
@@ -153,7 +152,7 @@ export default function AdminDashboardPage() {
             <span className="text-[11px] font-bold uppercase tracking-wider">Today's Visits</span>
             <QrCode size={16} className="text-cyan-400" />
           </div>
-          <div className="text-2xl font-black text-cyan-400">{kpi.todayCheckIns ?? '—'}</div>
+          <div className="text-2xl font-black text-cyan-400"><CountUp value={kpi.todayCheckIns} /></div>
           <div className="text-[10px] text-slate-500 mt-1">Scanned at gate</div>
         </div>
 
@@ -166,7 +165,7 @@ export default function AdminDashboardPage() {
             <AlertTriangle size={16} className="text-red-400" />
           </div>
           <div className="text-2xl font-black text-red-400 flex items-center justify-between">
-            <span>{kpi.redListCount ?? '—'}</span>
+            <span><CountUp value={kpi.redListCount} /></span>
             <ArrowUpRight size={16} className="opacity-0 group-hover:opacity-100 transition" />
           </div>
           <div className="text-[10px] text-slate-500 mt-1">Retention Red-List</div>
@@ -183,12 +182,12 @@ export default function AdminDashboardPage() {
           <div className="flex items-center justify-between mb-5 pb-3 border-b border-slate-800">
             <div>
               <h2 className="text-lg font-black text-white uppercase tracking-tight flex items-center gap-2">
-                <Clock size={18} className="text-yellow-400" />
+                <Clock size={18} className="text-brand-500" />
                 <span>Expiring Memberships (Next 7 Days)</span>
               </h2>
               <p className="text-xs text-slate-400 mt-0.5">High-priority renewals requiring reminder or front-desk collection</p>
             </div>
-            <span className="px-2.5 py-1 text-xs font-bold rounded-full bg-yellow-500/10 text-yellow-400 border border-yellow-500/30">
+            <span className="px-2.5 py-1 text-xs font-bold rounded-full bg-brand-500/10 text-brand-500 border border-brand-500/30">
               {expiringSoon.length} Members
             </span>
           </div>
@@ -219,13 +218,13 @@ export default function AdminDashboardPage() {
                     <span className={`px-2.5 py-1 rounded-lg text-xs font-bold ${
                       item.daysRemaining === 0
                         ? 'bg-red-500/20 text-red-400 border border-red-500/30'
-                        : 'bg-yellow-500/10 text-yellow-400 border border-yellow-500/30'
+                        : 'bg-amber-500/10 text-amber-400 border border-amber-500/30'
                     }`}>
                       {item.daysRemaining === 0 ? 'Expires Today!' : `${item.daysRemaining} days left`}
                     </span>
 
                     <button
-                      onClick={() => handleSendReminder(item.phone, item.memberName)}
+                      onClick={() => handleSendReminder(item.memberId, item.memberName)}
                       title="Send WhatsApp Reminder"
                       className="p-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 transition"
                     >
@@ -297,9 +296,9 @@ export default function AdminDashboardPage() {
       {/* Modal: Daily Summary Report Triggered Result */}
       {reportModalData && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#111622] border border-yellow-500/40 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative">
+          <div className="bg-[#111622] border border-brand-500/40 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative">
             <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
-              <div className="flex items-center gap-2 text-yellow-400 font-black text-lg uppercase tracking-tight">
+              <div className="flex items-center gap-2 text-brand-500 font-black text-lg uppercase tracking-tight">
                 <Sparkles size={20} />
                 <span>Daily Owner Summary Compiled</span>
               </div>
@@ -349,7 +348,7 @@ export default function AdminDashboardPage() {
 
             <button
               onClick={() => setReportModalData(null)}
-              className="w-full py-3 rounded-xl bg-yellow-500 hover:bg-yellow-400 text-black font-extrabold text-xs uppercase tracking-wider transition"
+              className="w-full py-3 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-extrabold text-xs uppercase tracking-wider transition"
             >
               Close & Dismiss
             </button>

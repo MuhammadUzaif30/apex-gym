@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import api from '../../api/client';
+import { confirmDialog, toast } from '../../components/ui';
 import {
   Users,
   Search,
@@ -35,12 +36,8 @@ export default function MembersPage() {
   const [planModal, setPlanModal] = useState(null); // for create or edit plan
 
   // Notification Toast
-  const [toast, setToast] = useState('');
 
-  const showToast = (msg) => {
-    setToast(msg);
-    setTimeout(() => setToast(''), 4000);
-  };
+  const showToast = toast;
 
   const loadData = () => {
     setLoading(true);
@@ -74,7 +71,7 @@ export default function MembersPage() {
       setEditMemberModal(null);
       loadData();
     } catch (err) {
-      alert('Error updating member: ' + (err.response?.data?.error || err.message));
+      toast.error('Error updating member: ' + (err.response?.data?.error || err.message));
     }
   };
 
@@ -91,19 +88,19 @@ export default function MembersPage() {
       setPauseModal(null);
       loadData();
     } catch (err) {
-      alert('Error pausing membership: ' + (err.response?.data?.error || err.message));
+      toast.error('Error pausing membership: ' + (err.response?.data?.error || err.message));
     }
   };
 
   // Handle Resume Membership
   const handleResume = async (memberId, memberName) => {
-    if (!window.confirm(`Resume active membership for ${memberName}?`)) return;
+    if (!(await confirmDialog(`Resume active membership for ${memberName}?`))) return;
     try {
       await api.post(`/api/members/${memberId}/resume`);
       showToast(`Membership for ${memberName} resumed successfully.`);
       loadData();
     } catch (err) {
-      alert('Error resuming membership: ' + (err.response?.data?.error || err.message));
+      toast.error('Error resuming membership: ' + (err.response?.data?.error || err.message));
     }
   };
 
@@ -111,7 +108,7 @@ export default function MembersPage() {
   const handleAssistedCheckInSubmit = async (e) => {
     e.preventDefault();
     if (!assistedCheckInModal.reason?.trim()) {
-      alert('Mandatory staff reason is required.');
+      toast.error('Mandatory staff reason is required.');
       return;
     }
     try {
@@ -122,19 +119,19 @@ export default function MembersPage() {
       setAssistedCheckInModal(null);
       loadData();
     } catch (err) {
-      alert(err.response?.data?.error || 'Check-in blocked or failed.');
+      toast.error(err.response?.data?.error || 'Check-in blocked or failed.');
     }
   };
 
   // Handle Delete Member
   const handleDeleteMember = async (memberId, memberName) => {
-    if (!window.confirm(`Are you sure you want to permanently delete member ${memberName}?`)) return;
+    if (!(await confirmDialog(`Are you sure you want to permanently delete member ${memberName}?`))) return;
     try {
       await api.delete(`/api/members/${memberId}`);
       showToast(`Member ${memberName} deleted.`);
       loadData();
     } catch (err) {
-      alert('Error deleting member: ' + (err.response?.data?.error || err.message));
+      toast.error('Error deleting member: ' + (err.response?.data?.error || err.message));
     }
   };
 
@@ -163,28 +160,20 @@ export default function MembersPage() {
       setPlanModal(null);
       loadData();
     } catch (err) {
-      alert('Error saving plan: ' + (err.response?.data?.error || err.message));
+      toast.error('Error saving plan: ' + (err.response?.data?.error || err.message));
     }
   };
 
   return (
     <div className="space-y-6">
-      {/* Toast Notification */}
-      {toast && (
-        <div className="fixed bottom-6 right-6 z-50 p-4 rounded-2xl bg-emerald-500 text-black font-extrabold text-sm shadow-2xl flex items-center gap-3 animate-fade-in">
-          <CheckCircle2 size={20} />
-          <span>{toast}</span>
-        </div>
-      )}
-
       {/* Top Header & Tab Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
         <div>
           <h1 className="text-3xl font-black tracking-tight text-slate-900 uppercase flex items-center gap-3">
             <span>Members &</span>
-            <span className="text-yellow-400">Plans</span>
+            <span className="text-brand-500">Plans</span>
           </h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-slate-600 mt-1">
             Directory, membership status management, pause/freeze controls, and plan configuration
           </p>
         </div>
@@ -194,7 +183,7 @@ export default function MembersPage() {
             onClick={() => setActiveTab('members')}
             className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition ${
               activeTab === 'members'
-                ? 'bg-yellow-500 text-black shadow-md'
+                ? 'bg-brand-500 text-white shadow-md'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -204,7 +193,7 @@ export default function MembersPage() {
             onClick={() => setActiveTab('plans')}
             className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition ${
               activeTab === 'plans'
-                ? 'bg-yellow-500 text-black shadow-md'
+                ? 'bg-brand-500 text-white shadow-md'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -225,7 +214,7 @@ export default function MembersPage() {
                   onClick={() => setStatusFilter(status)}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
                     statusFilter === status
-                      ? 'bg-yellow-500 text-black'
+                      ? 'bg-brand-500 text-white'
                       : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
                   }`}
                 >
@@ -242,7 +231,7 @@ export default function MembersPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search name, phone, GYM-001..."
-                className="w-full bg-[#111622] border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400"
+                className="w-full bg-[#111622] border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-500"
               />
             </div>
           </div>
@@ -284,7 +273,7 @@ export default function MembersPage() {
                         <tr key={m.id} className="hover:bg-slate-900/40 transition">
                           <td className="py-4 px-5">
                             <div className="flex items-center gap-3">
-                              <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-800 text-yellow-400 border border-slate-700">
+                              <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-800 text-brand-500 border border-slate-700">
                                 {m.memberCode}
                               </span>
                               <div>
@@ -419,7 +408,7 @@ export default function MembersPage() {
                 benefits: 'Full Gym Access, Free Locker',
                 active: true,
               })}
-              className="px-4 py-2.5 rounded-xl bg-yellow-500 text-black font-extrabold text-xs uppercase tracking-wider hover:bg-yellow-400 flex items-center gap-2 shadow-lg shadow-yellow-500/20 transition"
+              className="px-4 py-2.5 rounded-xl bg-brand-500 text-white font-extrabold text-xs uppercase tracking-wider hover:bg-brand-600 flex items-center gap-2 shadow-lg shadow-brand-500/20 transition"
             >
               <Plus size={16} />
               <span>Create New Plan</span>
@@ -447,7 +436,7 @@ export default function MembersPage() {
                   </div>
 
                   <div className="mb-4">
-                    <span className="text-3xl font-black text-yellow-400">${p.effectivePrice.toFixed(2)}</span>
+                    <span className="text-3xl font-black text-brand-500">${p.effectivePrice.toFixed(2)}</span>
                     <span className="text-xs text-slate-400 ml-1">/ {p.durationMonths} mo</span>
                     {p.discount > 0 && (
                       <span className="block text-xs text-emerald-400 font-semibold mt-0.5">
@@ -459,7 +448,7 @@ export default function MembersPage() {
                   <ul className="space-y-2 text-xs text-slate-300">
                     {p.benefits?.map((b, i) => (
                       <li key={i} className="flex items-center gap-2">
-                        <CheckCircle2 size={13} className="text-yellow-400 shrink-0" />
+                        <CheckCircle2 size={13} className="text-brand-500 shrink-0" />
                         <span>{b}</span>
                       </li>
                     ))}
@@ -491,7 +480,7 @@ export default function MembersPage() {
                   required
                   value={editMemberModal.name}
                   onChange={(e) => setEditMemberModal({ ...editMemberModal, name: e.target.value })}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white text-xs focus:outline-none focus:border-yellow-400"
+                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white text-xs focus:outline-none focus:border-brand-500"
                 />
               </div>
 
@@ -502,7 +491,7 @@ export default function MembersPage() {
                   required
                   value={editMemberModal.phone}
                   onChange={(e) => setEditMemberModal({ ...editMemberModal, phone: e.target.value })}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white text-xs font-mono focus:outline-none focus:border-yellow-400"
+                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white text-xs font-mono focus:outline-none focus:border-brand-500"
                 />
               </div>
 
@@ -512,7 +501,7 @@ export default function MembersPage() {
                   type="email"
                   value={editMemberModal.email}
                   onChange={(e) => setEditMemberModal({ ...editMemberModal, email: e.target.value })}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white text-xs focus:outline-none focus:border-yellow-400"
+                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white text-xs focus:outline-none focus:border-brand-500"
                 />
               </div>
 
@@ -524,7 +513,7 @@ export default function MembersPage() {
                   max="7"
                   value={editMemberModal.weeklyGoal || 4}
                   onChange={(e) => setEditMemberModal({ ...editMemberModal, weeklyGoal: e.target.value })}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white text-xs focus:outline-none focus:border-yellow-400"
+                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white text-xs focus:outline-none focus:border-brand-500"
                 />
               </div>
 
@@ -538,7 +527,7 @@ export default function MembersPage() {
                 </button>
                 <button
                   type="submit"
-                  className="w-1/2 py-2.5 rounded-xl bg-yellow-500 text-black font-extrabold text-xs uppercase hover:bg-yellow-400 transition"
+                  className="w-1/2 py-2.5 rounded-xl bg-brand-500 text-white font-extrabold text-xs uppercase hover:bg-brand-600 transition"
                 >
                   Save Changes
                 </button>
@@ -671,7 +660,7 @@ export default function MembersPage() {
       {/* Create / Edit Plan Modal */}
       {planModal && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#111622] border border-yellow-500/40 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl">
+          <div className="bg-[#111622] border border-brand-500/40 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl">
             <h3 className="text-lg font-black text-white uppercase tracking-tight mb-4">
               {planModal.id ? 'Edit Membership Plan' : 'Create New Membership Plan'}
             </h3>
@@ -746,7 +735,7 @@ export default function MembersPage() {
                 </button>
                 <button
                   type="submit"
-                  className="w-1/2 py-2.5 rounded-xl bg-yellow-500 text-black font-extrabold uppercase hover:bg-yellow-400 transition"
+                  className="w-1/2 py-2.5 rounded-xl bg-brand-500 text-white font-extrabold uppercase hover:bg-brand-600 transition"
                 >
                   Save Plan
                 </button>

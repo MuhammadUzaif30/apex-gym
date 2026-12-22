@@ -1,5 +1,6 @@
 package com.gym.manager.controllers;
 
+import com.gym.manager.features.GateService;
 import com.gym.manager.dto.AssistedCheckInRequest;
 import com.gym.manager.models.Attendance;
 import com.gym.manager.models.DailyQrCode;
@@ -22,8 +23,10 @@ public class AttendanceController {
 
     private final AttendanceService attendanceService;
     private final DailyQrService dailyQrService;
+    private final GateService gateService;
 
-    public AttendanceController(AttendanceService attendanceService, DailyQrService dailyQrService) {
+    public AttendanceController(AttendanceService attendanceService, DailyQrService dailyQrService, GateService gateService) {
+        this.gateService = gateService;
         this.attendanceService = attendanceService;
         this.dailyQrService = dailyQrService;
     }
@@ -37,9 +40,7 @@ public class AttendanceController {
     public ResponseEntity<?> qrCheckIn(@RequestBody(required = false) Map<String, String> payload,
                                        Authentication authentication) {
         String memberId = null;
-        if (payload != null && payload.containsKey("memberId")) {
-            memberId = payload.get("memberId");
-        } else if (authentication != null && authentication.getDetails() instanceof Claims claims) {
+        if (authentication != null && authentication.getDetails() instanceof Claims claims) {
             memberId = claims.get("memberId", String.class);
         }
 
@@ -82,6 +83,7 @@ public class AttendanceController {
     }
 
     @GetMapping("/member/{memberId}")
+    @PreAuthorize("hasRole('ADMIN') or #memberId == authentication.details['memberId']")
     public ResponseEntity<List<Attendance>> getMemberAttendance(@PathVariable String memberId) {
         return ResponseEntity.ok(attendanceService.getMemberAttendance(memberId));
     }
@@ -145,11 +147,12 @@ public class AttendanceController {
     public ResponseEntity<?> scanDailyQr(@RequestBody Map<String, String> payload,
                                          Authentication authentication) {
         String qrToken = payload != null ? payload.get("qrToken") : null;
-        String memberId = payload != null ? payload.get("memberId") : null;
-
-        // Fallback: extract memberId from JWT
-        if (memberId == null && authentication != null && authentication.getDetails() instanceof Claims claims) {
+        // Always the logged-in member, so nobody can check in for someone else
+        String memberId = null;
+        String memberName = "Member";
+        if (authentication != null && authentication.getDetails() instanceof Claims claims) {
             memberId = claims.get("memberId", String.class);
+            memberName = claims.get("name", String.class);
         }
 
         if (qrToken == null || qrToken.isBlank()) {
@@ -169,6 +172,7 @@ public class AttendanceController {
             resp.put("date", attendance.getCheckInDate());
             return ResponseEntity.ok(resp);
         } catch (IllegalStateException e) {
+            gateService.announceRefusal(memberName, e.getMessage());
             return ResponseEntity.badRequest().body(Map.of("error", e.getMessage(), "blocked", true));
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));

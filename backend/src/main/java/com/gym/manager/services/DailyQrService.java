@@ -1,5 +1,6 @@
 package com.gym.manager.services;
 
+import com.gym.manager.features.GateService;
 import com.gym.manager.models.Attendance;
 import com.gym.manager.models.DailyQrCode;
 import com.gym.manager.models.Member;
@@ -33,17 +34,20 @@ public class DailyQrService {
     private final MemberRepository memberRepository;
     private final MembershipRepository membershipRepository;
     private final NoShowCaseRepository noShowCaseRepository;
+    private final GateService gateService;
 
     public DailyQrService(DailyQrCodeRepository dailyQrCodeRepository,
                           AttendanceRepository attendanceRepository,
                           MemberRepository memberRepository,
                           MembershipRepository membershipRepository,
-                          NoShowCaseRepository noShowCaseRepository) {
+                          NoShowCaseRepository noShowCaseRepository,
+                          GateService gateService) {
         this.dailyQrCodeRepository = dailyQrCodeRepository;
         this.attendanceRepository = attendanceRepository;
         this.memberRepository = memberRepository;
         this.membershipRepository = membershipRepository;
         this.noShowCaseRepository = noShowCaseRepository;
+        this.gateService = gateService;
     }
 
     /**
@@ -85,14 +89,22 @@ public class DailyQrService {
         String today = LocalDate.now().toString();
         LocalDateTime now = LocalDateTime.now();
 
-        // Step 1 — Validate token matches today's active QR
-        DailyQrCode todayQr = dailyQrCodeRepository.findByDate(today)
-                .orElseThrow(() -> new IllegalStateException(
-                        "No QR code has been generated for today yet. Please ask the gym staff to generate today's QR code."));
+        // Step 1 — Validate the token: either the rotating code from the live gate screen, or today's daily QR
+        boolean liveGate = qrToken.startsWith(GateService.PREFIX);
+        if (liveGate) {
+            if (!gateService.isValid(qrToken)) {
+                throw new IllegalStateException(
+                        "This gate code has expired. It changes every 30 seconds, so please scan the live screen at the gate.");
+            }
+        } else {
+            DailyQrCode todayQr = dailyQrCodeRepository.findByDate(today)
+                    .orElseThrow(() -> new IllegalStateException(
+                            "No QR code has been generated for today yet. Please ask the gym staff to generate today's QR code."));
 
-        if (!todayQr.isActive() || !todayQr.getQrToken().equals(qrToken)) {
-            throw new IllegalStateException(
-                    "QR code is expired or invalid. Please scan the current daily QR code displayed at the front desk.");
+            if (!todayQr.isActive() || !todayQr.getQrToken().equals(qrToken)) {
+                throw new IllegalStateException(
+                        "QR code is expired or invalid. Please scan the current daily QR code displayed at the front desk.");
+            }
         }
 
         // Step 2 — Validate member exists and membership is active
@@ -169,7 +181,7 @@ public class DailyQrService {
                 member.getName(),
                 now,
                 today,
-                "DAILY_QR",
+                liveGate ? "LIVE_GATE" : "DAILY_QR",
                 null
         );
         attendance.setQrTokenUsed(qrToken);
@@ -187,6 +199,8 @@ public class DailyQrService {
             noShowCaseRepository.save(noShowCase);
             log.info("No-Show case auto-resolved for member {} via Daily QR Scan.", member.getName());
         }
+
+        gateService.announceEntry(member.getName(), member.getMemberCode(), currentStreak, attendance.getSource());
 
         log.info("Daily QR check-in success: {} ({}) | Streak: {} | Date: {}",
                 member.getName(), member.getMemberCode(), currentStreak, today);

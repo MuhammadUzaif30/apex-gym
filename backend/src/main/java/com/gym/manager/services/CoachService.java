@@ -48,8 +48,8 @@ public class CoachService {
         """;
 
     private static final String DISCLAIMER =
-            "\n\n⚠️ Ye AI ki general maloomat hai, kisi certified trainer ya doctor ki salah nahi. "
-                    + "Apne gym trainer ya doctor se mashwara zaroor lein.";
+            "\n\n⚠️ This is general information from an AI, not advice from a certified trainer or doctor. "
+                    + "Please check with your gym trainer or doctor.";
 
     public boolean isConfigured() {
         return apiKey != null && !apiKey.isBlank();

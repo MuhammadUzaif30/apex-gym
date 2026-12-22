@@ -31,6 +31,8 @@ public class DataSeeder implements CommandLineRunner {
     private final PasswordEncoder passwordEncoder;
     private final RedListService redListService;
 
+    private final HistorySeeder historySeeder;
+
     @Value("${gym.demo.admin-enabled:false}")
     private boolean demoAdminEnabled;
 
@@ -43,7 +45,9 @@ public class DataSeeder implements CommandLineRunner {
                       AddonRepository addonRepository,
                       AddonOrderRepository addonOrderRepository,
                       PasswordEncoder passwordEncoder,
-                      RedListService redListService) {
+                      RedListService redListService,
+                      HistorySeeder historySeeder) {
+        this.historySeeder = historySeeder;
         this.memberRepository = memberRepository;
         this.planRepository = planRepository;
         this.membershipRepository = membershipRepository;
@@ -59,6 +63,7 @@ public class DataSeeder implements CommandLineRunner {
     @Override
     public void run(String... args) {
         seedDemoAdmin();
+        historySeeder.seedShop();
 
         // Seed only if no non-admin members exist yet
         // We check for plans as a proxy — plans are always seeded with demo members
@@ -82,7 +87,7 @@ public class DataSeeder implements CommandLineRunner {
         Plan plan3 = new Plan("Half-Yearly Prime", 6, 229.00, 30.00,
                 Arrays.asList("All Floor & Spa Facilities", "3 Complimentary PT Sessions", "Customized Nutrition Guide", "2 Guest Passes / Month"), true);
         Plan plan4 = new Plan("Yearly Platinum Elite", 12, 399.00, 70.00,
-                Arrays.asList("VIP 24/7 Gate Access", "Unlimited Sauna & Recovery Zone", "5 PT Sessions Included", "Free Supplement Starter Pack", "Unlimited Guest Passes"), true);
+                Arrays.asList("Priority Class Booking", "Unlimited Sauna & Recovery Zone", "5 PT Sessions Included", "Free Supplement Starter Pack", "Unlimited Guest Passes"), true);
 
         plan1 = planRepository.save(plan1);
         plan2 = planRepository.save(plan2);
@@ -187,14 +192,8 @@ public class DataSeeder implements CommandLineRunner {
         Member m15 = createMember("GYM-015", "Oscar Martinez", "+1555010015", "oscar@example.com", "Active", today.minusDays(1).toString(), 7, 4);
         createMembership(m15, plan3, today.minusMonths(1).toString(), today.plusMonths(5).toString(), "Paid");
 
-        // 5. Sample Attendance Logs
-        // John Doe (m1) is not checked in today, so his QR check-in can be demonstrated
-        attendanceRepository.save(new Attendance(m2.getId(), m2.getName(), LocalDateTime.now().minusHours(1), today.toString(), "QR_SCAN", null));
-        attendanceRepository.save(new Attendance(m14.getId(), m14.getName(), LocalDateTime.now().minusHours(5), today.toString(), "ASSISTED", "Forgot NFC phone card"));
-        attendanceRepository.save(new Attendance(m1.getId(), m1.getName(), LocalDateTime.now().minusDays(1).withHour(18).withMinute(30), today.minusDays(1).toString(), "QR_SCAN", null));
-        attendanceRepository.save(new Attendance(m2.getId(), m2.getName(), LocalDateTime.now().minusDays(1).withHour(7).withMinute(15), today.minusDays(1).toString(), "QR_SCAN", null));
-        attendanceRepository.save(new Attendance(m4.getId(), m4.getName(), LocalDateTime.now().minusDays(1).withHour(19).withMinute(0), today.minusDays(1).toString(), "QR_SCAN", null));
-        attendanceRepository.save(new Attendance(m15.getId(), m15.getName(), LocalDateTime.now().minusDays(1).withHour(8).withMinute(45), today.minusDays(1).toString(), "QR_SCAN", null));
+        // 5. About 8 weeks of visits, past payments and workouts, for the insights and achievements pages
+        historySeeder.seedHistory();
 
         // 6. Member 1 Addon Order (Marcus Vance PT Session)
         AddonOrder order = new AddonOrder(m1.getId(), addon1.getId(), addon1.getTitle(), addon1.getCategory(), addon1.getPrice(), "Active", 10, 8);

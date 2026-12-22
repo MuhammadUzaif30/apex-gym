@@ -1,5 +1,6 @@
 package com.gym.manager.controllers;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import com.gym.manager.dto.MarkPaidRequest;
 import com.gym.manager.models.Payment;
 import com.gym.manager.services.PaymentService;
@@ -25,6 +26,7 @@ public class PaymentController {
     }
 
     @GetMapping("/member/{memberId}")
+    @PreAuthorize("hasRole('ADMIN') or #memberId == authentication.details['memberId']")
     public ResponseEntity<List<Payment>> getMemberPayments(@PathVariable String memberId) {
         return ResponseEntity.ok(paymentService.getMemberPayments(memberId));
     }

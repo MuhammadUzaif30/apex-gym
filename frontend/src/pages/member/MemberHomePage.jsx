@@ -3,6 +3,7 @@ import { useAuth } from '../../context/AuthContext';
 import { Link } from 'react-router-dom';
 import { Html5Qrcode } from 'html5-qrcode';
 import api from '../../api/client';
+import { CountUp } from '../../components/ui';
 import {
   Flame,
   QrCode,
@@ -27,18 +28,18 @@ const friendlyCameraError = (err) => {
   const text = String(err?.name ? `${err.name}: ${err.message}` : err);
 
   if (!window.isSecureContext || !navigator.mediaDevices) {
-    return 'Camera sirf HTTPS ya localhost par chalta hai. Secure (https) link se kholein.';
+    return 'The camera only works on localhost or a secure (https) address.';
   }
   if (/NotAllowed|Permission|denied/i.test(text)) {
-    return 'Camera ki permission block hai. Browser ki site settings mein Camera ko Allow karein, phir page refresh karein.';
+    return 'Camera access is blocked. Allow it in the browser address bar, then refresh the page.';
   }
   if (/NotFound|DevicesNotFound|no camera/i.test(text)) {
-    return 'Is device mein camera nahi mila.';
+    return 'No camera was found on this device.';
   }
   if (/NotReadable|TrackStart|in use/i.test(text)) {
-    return 'Camera kisi aur app ya tab mein chal raha hai. Use band karke dobara try karein.';
+    return 'Another app or tab is using the camera. Close it, then try again.';
   }
-  return `Camera start nahi hua: ${text}`;
+  return `The camera did not start: ${text}`;
 };
 
 export default function MemberHomePage() {
@@ -103,8 +104,8 @@ export default function MemberHomePage() {
     }
   };
 
-  // Camera scanner (StrictMode-safe: start thori der baad hota hai,
-  // aur cleanup mein scanner sahi tarah stop hota hai)
+  // Camera scanner (StrictMode-safe: it starts after a short delay,
+  // and cleanup always stops the scanner)
   useEffect(() => {
     if (!cameraOpen) return;
 
@@ -177,7 +178,9 @@ export default function MemberHomePage() {
   const getSourceLabel = (log) =>
     log.source === 'ASSISTED'
       ? `Assisted: ${log.assistedReason || 'Front Desk'}`
-      : 'Daily QR Scan';
+      : log.source === 'LIVE_GATE'
+      ? 'Live Gate Scan'
+      : 'QR Scan';
 
   const statusStyle = isExpired
     ? 'bg-red-50 text-red-600 border-red-200'
@@ -230,6 +233,20 @@ export default function MemberHomePage() {
             </Link>
           )}
         </div>
+      </section>
+
+      {/* Shortcuts */}
+      <section className="grid sm:grid-cols-2 gap-4">
+        {[
+          ['/member/rep-counter', Camera, 'AI Rep Counter', 'Let the camera count your set'],
+          ['/member/achievements', Sparkles, 'Achievements', 'Badges and this month\'s leaderboard'],
+        ].map(([to, Icon, name, text]) => (
+          <Link key={to} to={to} className="group flex items-center gap-4 p-5 rounded-3xl bg-[#1c1e23] text-white hover:bg-[#ff2d78] transition-colors duration-300">
+            <Icon size={26} className="text-[#ff2d78] group-hover:text-white transition-colors" />
+            <span className="flex-1"><span className="block font-black">{name}</span><span className="text-sm text-white/80">{text}</span></span>
+            <ChevronRight className="group-hover:translate-x-1 transition-transform" />
+          </Link>
+        ))}
       </section>
 
       {/* Membership and Streak */}
@@ -350,7 +367,7 @@ export default function MemberHomePage() {
 
             <div className="flex items-end gap-3 mb-2">
               <span className="text-6xl leading-none font-black tracking-tight text-slate-900">
-                {profile?.streakCount ?? 0}
+                <CountUp value={profile?.streakCount} />
               </span>
               <span className="text-sm font-bold text-[#ff2d78] uppercase pb-1">
                 Day Streak
@@ -406,15 +423,15 @@ export default function MemberHomePage() {
                 Scan Attendance QR
               </h2>
               <p className="text-xs text-slate-500 mt-1">
-                Scan today's QR at the gym reception.
+                Scan the code on the gate screen at reception.
               </p>
             </div>
           </div>
 
           {/* Success Message */}
           {checkInResult && (
-            <div className="p-4 mb-5 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-start gap-3 text-emerald-700">
-              <CheckCircle2 size={20} className="shrink-0 mt-0.5" />
+            <div role="status" className="animate-pop p-5 mb-5 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center gap-4 text-emerald-800">
+              <span className="ring-burst w-14 h-14 rounded-full bg-emerald-500 text-white grid place-items-center shrink-0"><CheckCircle2 size={30} /></span>
               <div>
                 <strong className="block text-sm font-bold">
                   {checkInResult.message}
@@ -449,7 +466,7 @@ export default function MemberHomePage() {
                 </strong>
                 <span className="text-xs">{cameraError}</span>
                 <span className="text-xs block mt-1">
-                  Neeche "Enter QR Token Manually" se bhi check-in kar sakte hain.
+                  You can also type the code below.
                 </span>
               </div>
             </div>
@@ -484,7 +501,7 @@ export default function MemberHomePage() {
             ) : (
               <>
                 <Camera size={19} />
-                Open Camera to Scan Today's QR
+                Open Camera to Scan QR
               </>
             )}
           </button>
@@ -497,7 +514,7 @@ export default function MemberHomePage() {
                 className="w-full min-h-[260px] overflow-hidden rounded-xl bg-black"
               />
               <p className="text-[11px] text-slate-500 text-center mt-3">
-                Point your camera at the Admin's Daily QR Code.
+                Point your camera at the code on the gate screen.
               </p>
             </div>
           )}
@@ -521,7 +538,7 @@ export default function MemberHomePage() {
                   type="text"
                   value={manualToken}
                   onChange={(e) => setManualToken(e.target.value)}
-                  placeholder="Paste today's QR token..."
+                  placeholder="Paste the gate code..."
                   className="min-w-0 flex-1 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-xs font-mono text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#ff2d78] focus:ring-2 focus:ring-[#ff2d78]/10 transition"
                 />
 

@@ -1,5 +1,6 @@
 package com.gym.manager.controllers;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import com.gym.manager.models.Addon;
 import com.gym.manager.models.AddonOrder;
 import com.gym.manager.services.AddonService;
@@ -57,6 +58,7 @@ public class AddonController {
     }
 
     @GetMapping("/orders/member/{memberId}")
+    @PreAuthorize("hasRole('ADMIN') or #memberId == authentication.details['memberId']")
     public ResponseEntity<List<AddonOrder>> getMemberOrders(@PathVariable String memberId) {
         return ResponseEntity.ok(addonService.getMemberOrders(memberId));
     }

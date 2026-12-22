@@ -23,6 +23,7 @@ const toKey = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
 
 const sourceLabel = (log) => {
   if (log.source === 'ASSISTED') return `Assisted: ${log.assistedReason || 'Front Desk'}`;
+  if (log.source === 'LIVE_GATE') return 'Live Gate Scan';
   return 'Daily QR Scan';
 };
 
@@ -63,7 +64,7 @@ export default function AttendanceHistoryPage() {
       })
       .catch((err) => {
         console.error(err);
-        setError('Attendance data load nahi ho saka. Please dobara try karein.');
+        setError('Your attendance could not be loaded. Please try again.');
       })
       .finally(() => setLoading(false));
   }, [user?.memberId]);
@@ -145,7 +146,7 @@ export default function AttendanceHistoryPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24">
-        <div className="w-10 h-10 border-4 border-yellow-500 border-t-transparent rounded-full animate-spin"></div>
+        <div className="w-10 h-10 border-4 border-brand-500 border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -154,12 +155,12 @@ export default function AttendanceHistoryPage() {
     <div className="space-y-8">
       {/* Header */}
       <div className="flex items-center gap-3 pb-2 border-b border-slate-800">
-        <div className="p-2.5 rounded-xl bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">
+        <div className="p-2.5 rounded-xl bg-brand-500/10 text-brand-500 border border-brand-500/20">
           <CalendarDays size={22} />
         </div>
         <div>
           <h1 className="text-2xl font-black text-slate-900 uppercase tracking-tight">Attendance History</h1>
-          <p className="text-xs text-slate-400">Apne gym visits, streak aur weekly goal ka poora record</p>
+          <p className="text-xs text-slate-600">All your visits, your streak and your weekly goal</p>
         </div>
       </div>
 
@@ -187,7 +188,7 @@ export default function AttendanceHistoryPage() {
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
               {MONTH_NAMES[viewMonth].slice(0, 3)} Visits
             </span>
-            <Dumbbell size={16} className="text-yellow-400" />
+            <Dumbbell size={16} className="text-brand-500" />
           </div>
           <div className="text-3xl font-black text-white">
             {monthVisitDays}
@@ -218,7 +219,7 @@ export default function AttendanceHistoryPage() {
           <div className="mt-2 h-1.5 rounded-full bg-slate-800 overflow-hidden">
             <div
               className={`h-full rounded-full transition-all ${
-                goalPercent >= 100 ? 'bg-emerald-400' : 'bg-yellow-400'
+                goalPercent >= 100 ? 'bg-emerald-400' : 'bg-brand-500'
               }`}
               style={{ width: `${goalPercent}%` }}
             />
@@ -236,7 +237,7 @@ export default function AttendanceHistoryPage() {
             <div className="flex items-center gap-2">
               <button
                 onClick={goToday}
-                className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-yellow-400 text-[11px] font-bold uppercase transition"
+                className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-brand-500 text-[11px] font-bold uppercase transition"
               >
                 Today
               </button>
@@ -282,12 +283,12 @@ export default function AttendanceHistoryPage() {
                   onClick={() => setSelectedKey(key)}
                   className={`relative aspect-square rounded-xl text-xs font-bold flex flex-col items-center justify-center transition border ${
                     attended
-                      ? 'bg-yellow-500 text-black border-yellow-400 hover:bg-yellow-400'
+                      ? 'bg-brand-500 text-white border-brand-500 hover:bg-brand-600'
                       : isFuture
                       ? 'bg-slate-900/40 text-slate-600 border-slate-800/50'
                       : 'bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-600'
                   } ${isToday ? 'ring-2 ring-sky-400 ring-offset-2 ring-offset-[#111622]' : ''} ${
-                    isSelected && !attended ? 'border-yellow-500' : ''
+                    isSelected && !attended ? 'border-brand-500' : ''
                   } ${isSelected && attended ? 'ring-2 ring-white ring-offset-2 ring-offset-[#111622]' : ''}`}
                 >
                   <span>{day}</span>
@@ -304,7 +305,7 @@ export default function AttendanceHistoryPage() {
           {/* Legend */}
           <div className="flex flex-wrap items-center gap-4 mt-5 pt-4 border-t border-slate-800 text-[11px] text-slate-400">
             <div className="flex items-center gap-1.5">
-              <span className="w-3 h-3 rounded bg-yellow-500 inline-block"></span>
+              <span className="w-3 h-3 rounded bg-brand-500 inline-block"></span>
               <span>Gym Visit</span>
             </div>
             <div className="flex items-center gap-1.5">
@@ -322,13 +323,13 @@ export default function AttendanceHistoryPage() {
         <div className="lg:col-span-2 space-y-6">
           <div className="p-6 rounded-3xl bg-[#111622] border border-slate-800 shadow-xl">
             <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Selected Day</div>
-            <div className="font-mono text-sm font-bold text-yellow-400 mb-4">
-              {selectedKey || 'Calendar se koi din select karein'}
+            <div className="font-mono text-sm font-bold text-brand-500 mb-4">
+              {selectedKey || 'Choose a day in the calendar'}
             </div>
 
             {selectedKey && selectedVisits.length === 0 && (
               <div className="text-xs text-slate-500 py-4 text-center">
-                {selectedKey > todayKey ? 'Ye din abhi aane wala hai.' : 'Is din gym visit record nahi hui.'}
+                {selectedKey > todayKey ? 'This day is still to come.' : 'No visit recorded on this day.'}
               </div>
             )}
 
@@ -359,7 +360,7 @@ export default function AttendanceHistoryPage() {
             </div>
 
             {monthVisitsTotal.length === 0 ? (
-              <div className="text-xs text-slate-500 text-center py-6">Is mahine koi check-in nahi hui.</div>
+              <div className="text-xs text-slate-500 text-center py-6">No check-ins this month.</div>
             ) : (
               <div className="space-y-2.5 max-h-[280px] overflow-y-auto pr-1">
                 {monthVisitsTotal.map((log) => (

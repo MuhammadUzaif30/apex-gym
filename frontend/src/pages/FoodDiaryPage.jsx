@@ -44,7 +44,7 @@ export default function FoodDiaryPage() {
       setWeek(weekRes.data);
       setGoalInput(String(dayRes.data.dailyGoal));
     } catch (err) {
-      setError(err.response?.data?.message || 'Food Diary load nahi ho saki. Thori der baad dobara try karein.');
+      setError(err.response?.data?.message || 'Your Food Diary could not be loaded. Please try again in a moment.');
     } finally {
       setLoading(false);
     }
@@ -59,24 +59,24 @@ export default function FoodDiaryPage() {
       await api.delete(`/api/food-diary/entries/${id}`);
       load();
     } catch (err) {
-      setError(err.response?.data?.message || 'Entry delete nahi ho saki.');
+      setError(err.response?.data?.message || 'The entry could not be deleted.');
     }
   };
 
   const handleSaveGoal = async () => {
     const value = Number(goalInput);
     if (!value || value < 800 || value > 6000) {
-      setGoalMsg('Goal 800 se 6000 kcal ke beech hona chahiye.');
+      setGoalMsg('Your goal must be between 800 and 6000 kcal.');
       return;
     }
     setSavingGoal(true);
     setGoalMsg('');
     try {
       await api.put('/api/food-diary/goal', { dailyGoal: value });
-      setGoalMsg('Goal save ho gaya.');
+      setGoalMsg('Goal saved.');
       load();
     } catch (err) {
-      setGoalMsg(err.response?.data?.message || 'Goal save nahi ho saka.');
+      setGoalMsg(err.response?.data?.message || 'The goal could not be saved.');
     } finally {
       setSavingGoal(false);
     }
@@ -92,27 +92,27 @@ export default function FoodDiaryPage() {
   const chartMax = Math.max(goal, ...weekDays.map((d) => d.totalCalories), 1);
 
   const inputClass =
-    'w-28 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-yellow-500 focus:ring-1 focus:ring-yellow-500 transition';
+    'w-28 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition';
 
   return (
     <div className="max-w-3xl mx-auto">
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-xl bg-yellow-500/10 border border-yellow-500/30 flex items-center justify-center text-yellow-500">
+          <div className="w-11 h-11 rounded-xl bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-500">
             <BookOpen size={22} />
           </div>
           <div>
             <h1 className="text-xl font-bold text-slate-900">Food Diary</h1>
-            <p className="text-xs text-slate-600">Apne roz ke khane aur calories ka hisaab.</p>
+            <p className="text-xs text-slate-600">Your meals and calories, day by day.</p>
           </div>
         </div>
         <Link
           to="/calorie-scanner"
-          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-yellow-500 text-black text-xs font-bold hover:bg-yellow-400 transition"
+          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-500 text-white text-xs font-bold hover:bg-brand-600 transition"
         >
           <Camera size={14} />
-          Naya khana scan karein
+          Scan a new meal
         </Link>
       </div>
 
@@ -132,12 +132,12 @@ export default function FoodDiaryPage() {
               value={date}
               max={todayStr()}
               onChange={(e) => e.target.value && setDate(e.target.value)}
-              className="px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-300 focus:outline-none focus:border-yellow-500"
+              className="px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-300 focus:outline-none focus:border-brand-500"
             />
           </div>
 
           <div className="text-center mb-3">
-            <div className={`text-4xl font-extrabold ${over ? 'text-red-400' : 'text-yellow-400'}`}>
+            <div className={`text-4xl font-extrabold ${over ? 'text-red-400' : 'text-brand-500'}`}>
               {total.toLocaleString()}
               <span className="text-lg text-slate-500 font-bold"> / {goal.toLocaleString()}</span>
             </div>
@@ -146,13 +146,13 @@ export default function FoodDiaryPage() {
 
           <div className="h-3 rounded-full bg-slate-800 overflow-hidden mb-2">
             <div
-              className={`h-full rounded-full transition-all ${over ? 'bg-red-400' : 'bg-yellow-400'}`}
+              className={`h-full rounded-full transition-all ${over ? 'bg-red-400' : 'bg-brand-500'}`}
               style={{ width: `${pct}%` }}
             />
           </div>
           <div className="text-center text-[11px] text-slate-400 mb-4">
             {over
-              ? `Goal se ${Math.abs(remaining).toLocaleString()} kcal zyada`
+              ? `${Math.abs(remaining).toLocaleString()} kcal over your goal`
               : `${remaining.toLocaleString()} kcal baqi`}
           </div>
 
@@ -203,7 +203,7 @@ export default function FoodDiaryPage() {
         {/* Week chart */}
         <div className="p-5 rounded-2xl bg-[#0d121c] border border-slate-800">
           <div className="text-sm font-semibold text-white mb-1">Pichle 7 din</div>
-          <div className="text-[11px] text-slate-500 mb-4">Kisi din par dabayein to uska diary khul jayega.</div>
+          <div className="text-[11px] text-slate-500 mb-4">Tap a day to open its diary.</div>
 
           <div className="relative h-40">
             {/* goal line */}
@@ -228,7 +228,7 @@ export default function FoodDiaryPage() {
                   >
                     <div
                       className={`w-full rounded-t-md transition-all ${
-                        d.totalCalories > goal ? 'bg-red-400' : 'bg-yellow-400'
+                        d.totalCalories > goal ? 'bg-red-400' : 'bg-brand-500'
                       } ${selected ? 'opacity-100' : 'opacity-60 group-hover:opacity-90'}`}
                       style={{ height: `${Math.max(h, d.totalCalories > 0 ? 3 : 0)}%` }}
                     />
@@ -243,7 +243,7 @@ export default function FoodDiaryPage() {
               <div
                 key={d.date}
                 className={`flex-1 text-center text-[10px] ${
-                  d.date === date ? 'text-yellow-400 font-bold' : 'text-slate-500'
+                  d.date === date ? 'text-brand-500 font-bold' : 'text-slate-500'
                 }`}
               >
                 {shortDay(d.date)}
@@ -257,15 +257,15 @@ export default function FoodDiaryPage() {
       {/* Entries */}
       <div className="mt-6 p-5 rounded-2xl bg-[#0d121c] border border-slate-800">
         <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-3">
-          Is din ka khana
+          Meals on this day
         </div>
 
         {loading ? (
           <div className="py-6 text-center text-sm text-slate-500">Loading...</div>
         ) : !day || day.entries.length === 0 ? (
           <div className="py-6 text-center text-sm text-slate-500">
-            Is din koi khana save nahi hua.{' '}
-            <Link to="/calorie-scanner" className="text-yellow-400 font-semibold">
+            No meals saved on this day.{' '}
+            <Link to="/calorie-scanner" className="text-brand-500 font-semibold">
               Calorie Scanner kholein
             </Link>
           </div>
@@ -275,7 +275,7 @@ export default function FoodDiaryPage() {
               <div key={entry.id} className="flex items-center justify-between gap-3 py-3">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-yellow-500/10 text-yellow-400 border border-yellow-500/30">
+                    <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-brand-500/10 text-brand-500 border border-brand-500/30">
                       {MEAL_LABELS[entry.mealType] || entry.mealType}
                     </span>
                     <span className="text-sm text-white truncate">{entry.dishName}</span>

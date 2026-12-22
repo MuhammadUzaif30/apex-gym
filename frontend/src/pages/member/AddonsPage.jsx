@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../api/client';
+import { getImage } from '../../landing/images';
+import { toast } from '../../components/ui';
 import {
   ShoppingBag,
   Dumbbell,
@@ -33,12 +35,8 @@ export default function AddonsPage() {
   const [updatingConsent, setUpdatingConsent] = useState(false);
 
   // Toast
-  const [toast, setToast] = useState('');
 
-  const showToast = (msg) => {
-    setToast(msg);
-    setTimeout(() => setToast(''), 4000);
-  };
+  const showToast = toast;
 
   const loadData = () => {
     if (!user?.memberId) return;
@@ -73,7 +71,7 @@ export default function AddonsPage() {
       setSelectedAddon(null);
       loadData();
     } catch (err) {
-      alert('Error purchasing add-on: ' + (err.response?.data?.error || err.message));
+      toast.error('Error purchasing add-on: ' + (err.response?.data?.error || err.message));
     } finally {
       setPurchasing(false);
     }
@@ -85,7 +83,7 @@ export default function AddonsPage() {
       showToast(`1 Session redeemed. ${res.data.sessionsRemaining} sessions remaining.`);
       loadData();
     } catch (err) {
-      alert('Error updating session: ' + (err.response?.data?.error || err.message));
+      toast.error('Error updating session: ' + (err.response?.data?.error || err.message));
     }
   };
 
@@ -100,7 +98,7 @@ export default function AddonsPage() {
       showToast(`Notification consent ${nextVal ? 'Granted' : 'Revoked'} successfully.`);
       refreshProfile();
     } catch (err) {
-      alert('Error updating consent: ' + (err.response?.data?.error || err.message));
+      toast.error('Error updating consent: ' + (err.response?.data?.error || err.message));
     } finally {
       setUpdatingConsent(false);
     }
@@ -113,21 +111,13 @@ export default function AddonsPage() {
 
   return (
     <div className="space-y-8 max-w-5xl mx-auto">
-      {/* Toast Alert */}
-      {toast && (
-        <div className="fixed bottom-6 right-6 z-50 p-4 rounded-2xl bg-emerald-500 text-black font-extrabold text-sm shadow-2xl flex items-center gap-3 animate-fade-in">
-          <CheckCircle2 size={20} />
-          <span>{toast}</span>
-        </div>
-      )}
-
       {/* Header */}
       <div className="pb-4 border-b border-slate-800">
         <h1 className="text-3xl font-black text-slate-900 tracking-tight uppercase flex items-center gap-3">
           <span>Add-ons Store &</span>
-          <span className="text-yellow-400">Settings</span>
+          <span className="text-brand-500">Settings</span>
         </h1>
-        <p className="text-xs text-slate-400 mt-1">
+        <p className="text-xs text-slate-600 mt-1">
           Explore optional personal coaching, custom nutrition plans, supplements, and privacy controls
         </p>
       </div>
@@ -135,7 +125,7 @@ export default function AddonsPage() {
       {/* Privacy & Notification Consent Settings Card */}
       <div className="p-6 rounded-3xl bg-[#111622] border border-slate-800 shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-start gap-4">
-          <div className="p-3 rounded-2xl bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 shrink-0">
+          <div className="p-3 rounded-2xl bg-brand-500/10 text-brand-500 border border-brand-500/20 shrink-0">
             <Bell size={22} />
           </div>
           <div>
@@ -175,7 +165,7 @@ export default function AddonsPage() {
       {orders.length > 0 && (
         <div className="p-6 rounded-3xl bg-[#111622] border border-slate-800 shadow-xl">
           <h2 className="text-lg font-black text-white uppercase tracking-tight mb-1 flex items-center gap-2">
-            <Sparkles size={18} className="text-yellow-400" />
+            <Sparkles size={18} className="text-brand-500" />
             <span>My Active Packages & Sessions</span>
           </h2>
           <p className="text-xs text-slate-400 mb-4">Track remaining personal coaching and consultation sessions</p>
@@ -196,7 +186,7 @@ export default function AddonsPage() {
 
                 <div className="flex items-center gap-3">
                   <div className="text-right">
-                    <span className="text-xs font-mono font-black text-yellow-400 block">
+                    <span className="text-xs font-mono font-black text-brand-500 block">
                       {ord.sessionsRemaining} / {ord.sessionsTotal} Left
                     </span>
                     <span className="text-[10px] text-slate-500">Sessions</span>
@@ -222,11 +212,11 @@ export default function AddonsPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
             <h2 className="text-xl font-black text-slate-900 uppercase tracking-tight">Available Add-ons Catalog</h2>
-            <p className="text-xs text-slate-400">Never pre-selected. Choose only what accelerates your goals.</p>
+            <p className="text-xs text-slate-600">Never pre-selected. Choose only what accelerates your goals.</p>
           </div>
 
           {/* Category Filter Pills */}
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {[
               { id: 'ALL', label: 'All Items' },
               { id: 'PT', label: 'Personal Training' },
@@ -238,7 +228,7 @@ export default function AddonsPage() {
                 onClick={() => setCategoryFilter(cat.id)}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
                   categoryFilter === cat.id
-                    ? 'bg-yellow-500 text-black'
+                    ? 'bg-brand-500 text-white'
                     : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
                 }`}
               >
@@ -249,17 +239,20 @@ export default function AddonsPage() {
         </div>
 
         {loading ? (
-          <div className="text-xs text-slate-400">Loading catalog...</div>
+          <div className="text-xs text-slate-600">Loading catalog...</div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {filteredAddons.map((addon) => (
               <div
                 key={addon.id}
-                className="p-6 rounded-3xl bg-[#111622] border border-slate-800 flex flex-col justify-between shadow-xl hover:border-slate-700 transition group"
+                className="overflow-hidden p-6 rounded-3xl bg-[#111622] border border-slate-800 flex flex-col justify-between shadow-xl hover:border-slate-700 transition group"
               >
+                <div className="-m-6 mb-5 h-44 overflow-hidden">
+                  <img src={getImage({ PT: 'trainer-1', DIET: 'addon-diet', SUPPLEMENT: 'product-1' }[addon.category] || 'gym')} alt="" loading="lazy" className="w-full h-full object-cover object-[50%_25%] group-hover:scale-105 transition-transform duration-700" />
+                </div>
                 <div>
                   <div className="flex justify-between items-start mb-3">
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-brand-500/10 text-brand-500 border border-brand-500/20">
                       {addon.category}
                     </span>
                     <span className="text-2xl font-black text-white">${addon.price.toFixed(2)}</span>
@@ -276,7 +269,7 @@ export default function AddonsPage() {
                     {addon.trainerQualification && (
                       <div className="flex justify-between text-slate-400">
                         <span>Qualification:</span>
-                        <span className="font-mono text-[11px] text-yellow-400">{addon.trainerQualification}</span>
+                        <span className="font-mono text-[11px] text-brand-500">{addon.trainerQualification}</span>
                       </div>
                     )}
                     <div className="flex justify-between text-slate-400">
@@ -288,7 +281,7 @@ export default function AddonsPage() {
 
                 <button
                   onClick={() => setSelectedAddon(addon)}
-                  className="w-full py-3.5 rounded-xl bg-slate-800 hover:bg-yellow-500 hover:text-black text-white font-extrabold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2"
+                  className="w-full py-3.5 rounded-xl bg-slate-800 hover:bg-brand-500 hover:text-white text-white font-extrabold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2"
                 >
                   <ShoppingBag size={15} />
                   <span>Buy Add-on (${addon.price.toFixed(2)})</span>
@@ -302,7 +295,7 @@ export default function AddonsPage() {
       {/* Buy Addon Confirmation Modal */}
       {selectedAddon && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#111622] border border-yellow-500/40 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl">
+          <div className="bg-[#111622] border border-brand-500/40 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl">
             <h3 className="text-lg font-black text-white uppercase tracking-tight mb-2">
               Confirm Add-on Purchase
             </h3>
@@ -321,7 +314,7 @@ export default function AddonsPage() {
               </div>
               <div className="flex justify-between pt-2 border-t border-slate-800 text-sm">
                 <span className="font-bold text-slate-300 uppercase">Total:</span>
-                <span className="font-black text-yellow-400">${selectedAddon.price.toFixed(2)}</span>
+                <span className="font-black text-brand-500">${selectedAddon.price.toFixed(2)}</span>
               </div>
             </div>
 
@@ -337,7 +330,7 @@ export default function AddonsPage() {
                 type="button"
                 onClick={handlePurchase}
                 disabled={purchasing}
-                className="w-1/2 py-2.5 rounded-xl bg-yellow-500 text-black font-extrabold text-xs uppercase hover:bg-yellow-400 transition disabled:opacity-50"
+                className="w-1/2 py-2.5 rounded-xl bg-brand-500 text-white font-extrabold text-xs uppercase hover:bg-brand-600 transition disabled:opacity-50"
               >
                 {purchasing ? 'Enrolling...' : 'Confirm & Buy'}
               </button>

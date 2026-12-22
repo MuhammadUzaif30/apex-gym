@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import api from '../../api/client';
+import { toast } from '../../components/ui';
 import {
   AlertTriangle,
   Send,
@@ -28,12 +29,8 @@ export default function RedListPage() {
   const [whatsappPreviewModal, setWhatsappPreviewModal] = useState(null);
 
   // Toast
-  const [toast, setToast] = useState('');
 
-  const showToast = (msg) => {
-    setToast(msg);
-    setTimeout(() => setToast(''), 4000);
-  };
+  const showToast = toast;
 
   const loadRedList = () => {
     setLoading(true);
@@ -54,7 +51,7 @@ export default function RedListPage() {
       showToast(`Scanned and synced ${res.data.scannedCases} high-risk cases.`);
       loadRedList();
     } catch (err) {
-      alert('Scan error: ' + (err.response?.data?.error || err.message));
+      toast.error('Scan error: ' + (err.response?.data?.error || err.message));
     } finally {
       setScanning(false);
     }
@@ -67,7 +64,7 @@ export default function RedListPage() {
       setWhatsappPreviewModal(null);
       loadRedList();
     } catch (err) {
-      alert('Failed to send reminder: ' + (err.response?.data?.error || err.message));
+      toast.error('Failed to send reminder: ' + (err.response?.data?.error || err.message));
     }
   };
 
@@ -83,20 +80,12 @@ export default function RedListPage() {
       setFollowUpModal(null);
       loadRedList();
     } catch (err) {
-      alert('Error saving follow-up: ' + (err.response?.data?.error || err.message));
+      toast.error('Error saving follow-up: ' + (err.response?.data?.error || err.message));
     }
   };
 
   return (
     <div className="space-y-6">
-      {/* Toast Alert */}
-      {toast && (
-        <div className="fixed bottom-6 right-6 z-50 p-4 rounded-2xl bg-emerald-500 text-black font-extrabold text-sm shadow-2xl flex items-center gap-3 animate-fade-in">
-          <CheckCircle2 size={20} />
-          <span>{toast}</span>
-        </div>
-      )}
-
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
         <div>
@@ -104,7 +93,7 @@ export default function RedListPage() {
             <span>No-Show</span>
             <span className="text-red-500">Red-List</span>
           </h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-slate-600 mt-1">
             Automated churn prevention engine tracking Active members absent 10+ days (excludes paused/frozen)
           </p>
         </div>
@@ -114,14 +103,14 @@ export default function RedListPage() {
           disabled={scanning}
           className="px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-slate-600 text-white font-bold text-xs uppercase tracking-wider flex items-center gap-2 transition disabled:opacity-50"
         >
-          <RefreshCw size={15} className={scanning ? 'animate-spin text-yellow-400' : 'text-slate-400'} />
+          <RefreshCw size={15} className={scanning ? 'animate-spin text-brand-500' : 'text-slate-400'} />
           <span>{scanning ? 'Scanning Database...' : 'Run Scanner Now'}</span>
         </button>
       </div>
 
       {/* Auto-Resolution Banner */}
       <div className="p-4 rounded-2xl bg-gradient-to-r from-red-500/10 via-amber-500/10 to-transparent border border-red-500/30 flex items-start gap-3">
-        <Sparkles size={20} className="text-yellow-400 shrink-0 mt-0.5" />
+        <Sparkles size={20} className="text-brand-500 shrink-0 mt-0.5" />
         <div className="text-xs text-slate-600">
           <span className="font-extrabold text-slate-900 block uppercase tracking-wider">
             Auto-Resolution Protocol Active
@@ -293,7 +282,7 @@ export default function RedListPage() {
                 <select
                   value={followUpModal.outcome}
                   onChange={(e) => setFollowUpModal({ ...followUpModal, outcome: e.target.value })}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-yellow-400"
+                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-brand-500"
                 >
                   <option value="Will return">Will return (re-engaged, committed to visit)</option>
                   <option value="Injured">Injured (recommend medical pause)</option>
@@ -340,7 +329,7 @@ export default function RedListPage() {
                 </button>
                 <button
                   type="submit"
-                  className="w-1/2 py-2.5 rounded-xl bg-yellow-500 text-black font-extrabold uppercase hover:bg-yellow-400 transition"
+                  className="w-1/2 py-2.5 rounded-xl bg-brand-500 text-white font-extrabold uppercase hover:bg-brand-600 transition"
                 >
                   Save Outcome
                 </button>

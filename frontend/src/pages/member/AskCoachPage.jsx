@@ -4,7 +4,7 @@ import api from '../../api/client';
 
 export default function AskCoachPage() {
   const [messages, setMessages] = useState([
-    { role: 'assistant', content: 'Salam! Main aap ka Coach hoon. Workout ya fitness ke baare mein kuch bhi poochein.' },
+    { role: 'assistant', content: 'Hi! I\'m your coach. Ask me anything about training or fitness.' },
   ]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
@@ -41,7 +41,7 @@ export default function AskCoachPage() {
     <div className="max-w-2xl mx-auto flex flex-col h-[calc(100vh-9rem)]">
       <div className="mb-3">
         <h1 className="text-2xl font-black text-slate-900">ASK COACH</h1>
-        <p className="text-xs text-slate-500">AI assistant. Ye certified trainer ya doctor ki salah nahi hai.</p>
+        <p className="text-xs text-slate-500">AI assistant. It does not replace a certified trainer or a doctor.</p>
       </div>
 
       <div className="flex-1 overflow-y-auto space-y-3 bg-[#111622] rounded-2xl p-4 border border-slate-800">
@@ -58,7 +58,7 @@ export default function AskCoachPage() {
             {m.role === 'user' && <User size={20} className="text-slate-400 mt-1 shrink-0" />}
           </div>
         ))}
-        {loading && <div className="text-xs text-slate-400">Coach likh raha hai...</div>}
+        {loading && <div className="text-xs text-slate-400">Coach is typing...</div>}
         <div ref={bottomRef} />
       </div>
 
@@ -67,7 +67,7 @@ export default function AskCoachPage() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           maxLength={500}
-          placeholder="Jaise: pet ki charbi kaise kam karun?"
+          placeholder="For example: how do I start with squats?"
           className="flex-1 rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:border-[#ff2d78]"
         />
         <button

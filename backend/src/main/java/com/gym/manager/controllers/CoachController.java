@@ -60,7 +60,7 @@ public class CoachController {
         } catch (Exception e) {
             log.error("Coach request failed", e);
             return ResponseEntity.status(502)
-                    .body(Map.of("message", "Coach abhi available nahi hai. Thori der baad try karo."));
+                    .body(Map.of("message", "The coach is not available right now. Please try again in a moment."));
         }
     }
 

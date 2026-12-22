@@ -21,8 +21,7 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status === 401) {
-      const isPublic = window.location.pathname === '/login' ||
-                       window.location.pathname === '/register-member';
+      const isPublic = !/^\/(admin\/|member\/|calorie-scanner|food-diary|bmi-calculator|edit-profile)/.test(window.location.pathname);
       if (!isPublic) {
         localStorage.removeItem('gym_auth_token');
         localStorage.removeItem('gym_user');

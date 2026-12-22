@@ -1,5 +1,6 @@
 package com.gym.manager.services;
 
+import com.gym.manager.features.GateService;
 import com.gym.manager.models.Attendance;
 import com.gym.manager.models.Member;
 import com.gym.manager.models.Membership;
@@ -32,15 +33,18 @@ public class AttendanceService {
     private final MemberRepository memberRepository;
     private final MembershipRepository membershipRepository;
     private final NoShowCaseRepository noShowCaseRepository;
+    private final GateService gateService;
 
     public AttendanceService(AttendanceRepository attendanceRepository,
                              MemberRepository memberRepository,
                              MembershipRepository membershipRepository,
-                             NoShowCaseRepository noShowCaseRepository) {
+                             NoShowCaseRepository noShowCaseRepository,
+                             GateService gateService) {
         this.attendanceRepository = attendanceRepository;
         this.memberRepository = memberRepository;
         this.membershipRepository = membershipRepository;
         this.noShowCaseRepository = noShowCaseRepository;
+        this.gateService = gateService;
     }
 
     public List<Attendance> getMemberAttendance(String memberId) {
@@ -171,6 +175,8 @@ public class AttendanceService {
             noShowCaseRepository.save(noShowCase);
             log.info("No-Show case auto-resolved for member {} upon check-in.", member.getName());
         }
+
+        gateService.announceEntry(member.getName(), member.getMemberCode(), currentStreak, source);
 
         log.info("Check-in successful for {} ({}) via {}. Current streak: {}",
                 member.getName(), member.getMemberCode(), source, currentStreak);

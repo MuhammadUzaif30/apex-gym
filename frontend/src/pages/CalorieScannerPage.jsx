@@ -78,7 +78,7 @@ export default function CalorieScannerPage() {
 
   const handleScan = async () => {
     if (!photo) {
-      setError('Pehle khane ki photo select karein.');
+      setError('Choose a photo of your food first.');
       return;
     }
     setLoading(true);
@@ -98,9 +98,9 @@ export default function CalorieScannerPage() {
       setResult(res.data);
     } catch (err) {
       if (err.message === 'decode' || err.message === 'encode') {
-        setError('Ye photo khul nahi saki. Please JPG ya PNG photo try karein.');
+        setError('This photo could not be opened. Please try a JPG or PNG.');
       } else {
-        setError(err.response?.data?.message || 'Scan nahi ho saka. Thori der baad dobara try karein.');
+        setError(err.response?.data?.message || 'The scan did not work. Please try again in a moment.');
       }
     } finally {
       setLoading(false);
@@ -124,7 +124,7 @@ export default function CalorieScannerPage() {
       });
       setSaved(true);
     } catch (err) {
-      setSaveError(err.response?.data?.message || 'Diary mein save nahi ho saka. Dobara try karein.');
+      setSaveError(err.response?.data?.message || 'Could not save to your diary. Please try again.');
     } finally {
       setSaving(false);
     }
@@ -152,12 +152,12 @@ export default function CalorieScannerPage() {
     <div className="max-w-3xl mx-auto">
       {/* Header */}
       <div className="flex items-center gap-3 mb-6">
-        <div className="w-11 h-11 rounded-xl bg-yellow-500/10 border border-yellow-500/30 flex items-center justify-center text-yellow-400">
+        <div className="w-11 h-11 rounded-xl bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-500">
           <Utensils size={22} />
         </div>
         <div>
           <h1 className="text-xl font-bold text-slate-900">Calorie Scanner</h1>
-          <p className="text-xs text-slate-400">Khane ki photo upload karein aur andazan calories jaanein.</p>
+          <p className="text-xs text-slate-600">Upload a photo of your food to get an estimate of its calories.</p>
         </div>
       </div>
 
@@ -166,15 +166,15 @@ export default function CalorieScannerPage() {
         <div className="p-5 rounded-2xl bg-[#0d121c] border border-slate-800 space-y-4">
           <label
             htmlFor="food-photo"
-            className="block cursor-pointer rounded-xl border-2 border-dashed border-slate-700 hover:border-yellow-500 transition overflow-hidden"
+            className="block cursor-pointer rounded-xl border-2 border-dashed border-slate-700 hover:border-brand-500 transition overflow-hidden"
           >
             {previewUrl ? (
               <img src={previewUrl} alt="Food preview" className="w-full h-64 object-cover" />
             ) : (
               <div className="h-64 flex flex-col items-center justify-center text-slate-500 text-sm text-center px-4">
                 <Camera size={36} className="mb-3 opacity-50" />
-                Photo lene ya chunne ke liye yahan dabayein
-                <span className="text-[11px] mt-1 text-slate-600">JPG, PNG ya WEBP</span>
+                Tap here to take or choose a photo
+                <span className="text-[11px] mt-1 text-slate-600">JPG, PNG or WEBP</span>
               </div>
             )}
           </label>
@@ -198,7 +198,7 @@ export default function CalorieScannerPage() {
               type="button"
               onClick={handleScan}
               disabled={loading || !photo}
-              className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-yellow-500 text-black text-sm font-bold hover:bg-yellow-400 transition shadow-lg shadow-yellow-500/10 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-brand-500 text-white text-sm font-bold hover:bg-brand-600 transition shadow-lg shadow-brand-500/10 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Flame size={16} />
               {loading ? 'Scanning...' : 'Estimate Calories'}
@@ -219,26 +219,26 @@ export default function CalorieScannerPage() {
         <div className="p-5 rounded-2xl bg-[#0d121c] border border-slate-800 flex flex-col justify-center">
           {loading ? (
             <div className="text-center text-slate-400 text-sm py-10">
-              <div className="mx-auto mb-3 h-8 w-8 rounded-full border-2 border-slate-700 border-t-yellow-400 animate-spin" />
-              Khana pehchana ja raha hai...
+              <div className="mx-auto mb-3 h-8 w-8 rounded-full border-2 border-slate-700 border-t-brand-500 animate-spin" />
+              Recognising your food...
             </div>
           ) : !result ? (
             <div className="text-center text-slate-500 text-sm py-10">
               <Utensils size={36} className="mx-auto mb-3 opacity-40" />
-              Photo select karke <span className="text-yellow-400 font-semibold">Estimate Calories</span> dabayein.
+              Choose a photo, then press <span className="text-brand-500 font-semibold">Estimate Calories</span>.
             </div>
           ) : !result.foodDetected ? (
             <div className="text-center text-sm py-10">
-              <div className="text-yellow-400 font-bold mb-1">Photo mein khana nahi mila</div>
-              <p className="text-slate-400 text-xs">{result.notes || 'Please khane ki saaf photo upload karein.'}</p>
+              <div className="text-brand-500 font-bold mb-1">No food found in this photo</div>
+              <p className="text-slate-400 text-xs">{result.notes || 'Please upload a clear photo of the food.'}</p>
             </div>
           ) : (
             <div>
               <div className="text-center mb-5">
                 <div className="text-sm font-semibold text-white">{result.dishName}</div>
                 {result.portion && <div className="text-[11px] text-slate-500 mt-0.5">{result.portion}</div>}
-                <div className="mt-3 text-5xl font-extrabold text-yellow-400">{result.calories}</div>
-                <div className="text-xs text-slate-400">kcal (andazan)</div>
+                <div className="mt-3 text-5xl font-extrabold text-brand-500">{result.calories}</div>
+                <div className="text-xs text-slate-400">kcal (estimate)</div>
                 {result.caloriesMin != null && result.caloriesMax != null && (
                   <div className="mt-1 text-[11px] text-slate-500">
                     Range: {result.caloriesMin} - {result.caloriesMax} kcal
@@ -275,7 +275,7 @@ export default function CalorieScannerPage() {
                   <div className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-400">
                     <span className="flex items-center gap-2 font-semibold">
                       <Check size={14} />
-                      Food Diary mein save ho gaya
+                      Saved to your Food Diary
                     </span>
                     <Link to="/food-diary" className="font-bold underline">
                       Diary dekhein
@@ -287,7 +287,7 @@ export default function CalorieScannerPage() {
                       <select
                         value={mealType}
                         onChange={(e) => setMealType(e.target.value)}
-                        className="px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-yellow-500"
+                        className="px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-brand-500"
                       >
                         <option value="BREAKFAST">Breakfast</option>
                         <option value="LUNCH">Lunch</option>
@@ -318,7 +318,7 @@ export default function CalorieScannerPage() {
       </div>
 
       <p className="text-[11px] text-slate-500 mt-4">
-        Note: Ye sirf photo se lagaya gaya andaza hai. Asal calories portion size aur banane ke tareeqe par depend karti hain. Diet plan ke liye apne trainer se baat karein.
+        Note: This is an estimate from the photo. Real calories depend on portion size and cooking. Talk to your trainer about a diet plan.
       </p>
     </div>
   );

@@ -7,6 +7,7 @@ export default {
   theme: {
     extend: {
       colors: {
+        brand: { 500: '#ff2d78', 600: '#e01460' },
         gym: {
           dark: '#0a0d14',
           card: '#111622',

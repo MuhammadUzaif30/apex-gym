@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import api from '../../api/client';
+import Receipt from '../../components/Receipt';
+import { toast } from '../../components/ui';
 import {
   CreditCard,
   DollarSign,
@@ -11,7 +13,7 @@ import {
   Filter,
   Check,
   Building,
-  Receipt
+  Receipt as ReceiptIcon
 } from 'lucide-react';
 
 export default function PaymentsPage() {
@@ -30,12 +32,8 @@ export default function PaymentsPage() {
   // Receipt Modal
   const [receiptData, setReceiptData] = useState(null);
 
-  const [toast, setToast] = useState('');
 
-  const showToast = (msg) => {
-    setToast(msg);
-    setTimeout(() => setToast(''), 4000);
-  };
+  const showToast = toast;
 
   const loadData = () => {
     setLoading(true);
@@ -69,7 +67,7 @@ export default function PaymentsPage() {
       setMarkPaidModal(null);
       loadData();
     } catch (err) {
-      alert('Error updating payment: ' + (err.response?.data?.error || err.message));
+      toast.error('Error updating payment: ' + (err.response?.data?.error || err.message));
     } finally {
       setSubmittingPayment(false);
     }
@@ -96,22 +94,14 @@ export default function PaymentsPage() {
 
   return (
     <div className="space-y-6">
-      {/* Toast Alert */}
-      {toast && (
-        <div className="fixed bottom-6 right-6 z-50 p-4 rounded-2xl bg-emerald-500 text-black font-extrabold text-sm shadow-2xl flex items-center gap-3 animate-fade-in">
-          <CheckCircle2 size={20} />
-          <span>{toast}</span>
-        </div>
-      )}
-
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
         <div>
           <h1 className="text-3xl font-black tracking-tight text-slate-900 uppercase flex items-center gap-3">
             <span>Payments &</span>
-            <span className="text-yellow-400">Renewals Ledger</span>
+            <span className="text-brand-500">Renewals Ledger</span>
           </h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-slate-600 mt-1">
             Complete transaction ledger, cash/UPI settlement, idempotent verification, and receipt printing
           </p>
         </div>
@@ -191,7 +181,7 @@ export default function PaymentsPage() {
               onClick={() => setStatusFilter(status)}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition ${
                 statusFilter === status
-                  ? 'bg-yellow-500 text-black'
+                  ? 'bg-brand-500 text-white'
                   : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
               }`}
             >
@@ -207,7 +197,7 @@ export default function PaymentsPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search Member, Receipt, Txn..."
-            className="w-full bg-[#111622] border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400"
+            className="w-full bg-[#111622] border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-500"
           />
         </div>
       </div>
@@ -246,7 +236,7 @@ export default function PaymentsPage() {
                   return (
                     <tr key={p.id} className="hover:bg-slate-900/40 transition">
                       <td className="py-4 px-5">
-                        <span className="font-mono font-bold text-yellow-400 bg-yellow-500/10 px-2 py-0.5 rounded border border-yellow-500/20">
+                        <span className="font-mono font-bold text-brand-500 bg-brand-500/10 px-2 py-0.5 rounded border border-brand-500/20">
                           {p.receiptId || 'PENDING'}
                         </span>
                       </td>
@@ -313,7 +303,7 @@ export default function PaymentsPage() {
       {/* Modal: Mark Cash / UPI Paid */}
       {markPaidModal && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#111622] border border-yellow-500/40 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl">
+          <div className="bg-[#111622] border border-brand-500/40 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl">
             <h3 className="text-lg font-black text-white uppercase tracking-tight mb-2">
               Mark Cash / UPI Settlement
             </h3>
@@ -329,7 +319,7 @@ export default function PaymentsPage() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-400">Payable Fee:</span>
-                  <span className="font-bold text-yellow-400 text-sm">${(markPaidModal.fee || 49).toFixed(2)}</span>
+                  <span className="font-bold text-brand-500 text-sm">${(markPaidModal.fee || 49).toFixed(2)}</span>
                 </div>
               </div>
 
@@ -343,7 +333,7 @@ export default function PaymentsPage() {
                     onClick={() => setPaymentMode('CASH')}
                     className={`p-3 rounded-xl border font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition ${
                       paymentMode === 'CASH'
-                        ? 'bg-yellow-500 text-black border-yellow-400 shadow-md'
+                        ? 'bg-brand-500 text-white border-brand-500 shadow-md'
                         : 'bg-slate-900 text-slate-400 border-slate-700 hover:text-white'
                     }`}
                   >
@@ -355,11 +345,11 @@ export default function PaymentsPage() {
                     onClick={() => setPaymentMode('UPI')}
                     className={`p-3 rounded-xl border font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition ${
                       paymentMode === 'UPI'
-                        ? 'bg-yellow-500 text-black border-yellow-400 shadow-md'
+                        ? 'bg-brand-500 text-white border-brand-500 shadow-md'
                         : 'bg-slate-900 text-slate-400 border-slate-700 hover:text-white'
                     }`}
                   >
-                    <Receipt size={16} />
+                    <ReceiptIcon size={16} />
                     <span>UPI / QR</span>
                   </button>
                 </div>
@@ -389,7 +379,7 @@ export default function PaymentsPage() {
                 <button
                   type="submit"
                   disabled={submittingPayment}
-                  className="w-1/2 py-2.5 rounded-xl bg-yellow-500 text-black font-extrabold uppercase hover:bg-yellow-400 transition disabled:opacity-50"
+                  className="w-1/2 py-2.5 rounded-xl bg-brand-500 text-white font-extrabold uppercase hover:bg-brand-600 transition disabled:opacity-50"
                 >
                   {submittingPayment ? 'Settling...' : 'Confirm Paid'}
                 </button>
@@ -399,71 +389,7 @@ export default function PaymentsPage() {
         </div>
       )}
 
-      {/* Printable Receipt Modal */}
-      {receiptData && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#111622] border border-slate-700 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl relative text-slate-200">
-            {/* Header */}
-            <div className="text-center pb-4 border-b border-slate-800">
-              <span className="text-xs uppercase font-extrabold text-yellow-400 tracking-widest block">Official Payment Receipt</span>
-              <h2 className="text-2xl font-black text-white mt-1">APEX GYM & FITNESS</h2>
-              <p className="text-[11px] text-slate-400">100 Olympic Way, High Performance District</p>
-            </div>
-
-            {/* Receipt Details */}
-            <div className="py-4 space-y-2.5 text-xs">
-              <div className="flex justify-between">
-                <span className="text-slate-400">Receipt No:</span>
-                <span className="font-mono font-bold text-yellow-400">{receiptData.receiptId}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-400">Member:</span>
-                <span className="font-bold text-white">{receiptData.memberName}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-400">Description:</span>
-                <span>{receiptData.planName || 'Membership Renewal'}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-400">Payment Mode:</span>
-                <span className="font-mono font-semibold uppercase">{receiptData.paymentMode}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-400">Transaction Ref:</span>
-                <span className="font-mono text-[10px] text-slate-400">{receiptData.transactionRef}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-400">Payment Date:</span>
-                <span>{new Date(receiptData.paymentDate).toLocaleString()}</span>
-              </div>
-              <div className="pt-2 border-t border-slate-800 flex justify-between items-center text-sm">
-                <span className="font-bold text-white uppercase">Amount Paid:</span>
-                <span className="font-black text-emerald-400 text-lg">${(receiptData.amount || 0).toFixed(2)}</span>
-              </div>
-            </div>
-
-            <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-[10px] text-slate-400 text-center mb-5">
-              WhatsApp digital copy has been dispatched to member's phone number.
-            </div>
-
-            <div className="flex gap-2.5">
-              <button
-                onClick={() => setReceiptData(null)}
-                className="w-1/2 py-2.5 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs uppercase hover:bg-slate-700 transition"
-              >
-                Close
-              </button>
-              <button
-                onClick={() => window.print()}
-                className="w-1/2 py-2.5 rounded-xl bg-yellow-500 text-black font-extrabold text-xs uppercase hover:bg-yellow-400 transition flex items-center justify-center gap-1.5"
-              >
-                <Printer size={15} />
-                <span>Print Receipt</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <Receipt payment={receiptData} onClose={() => setReceiptData(null)} />
     </div>
   );
 }

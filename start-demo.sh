@@ -42,6 +42,8 @@ done
 echo " ready."
 
 [ -d frontend/node_modules ] || (cd frontend && npm ci)
+echo "Building the website..."
+(cd frontend && npm run build --silent -- --logLevel warn)
 cat <<MSG
 
   Open:    http://localhost:$web
@@ -52,4 +54,4 @@ cat <<MSG
 
 MSG
 cd frontend
-API_TARGET="http://127.0.0.1:$port" exec npm run dev -- --port "$web" --strictPort
+API_TARGET="http://127.0.0.1:$port" exec npm run preview -- --port "$web" --strictPort
