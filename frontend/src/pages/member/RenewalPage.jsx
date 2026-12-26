@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../api/client';
+import { printPage } from '../../lib/native';
 import {
   CheckCircle2,
   AlertCircle,
@@ -299,7 +300,7 @@ export default function RenewalPage() {
       {/* Printable Receipt Modal */}
       {receiptModal && (
         <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#111622] border border-brand-500/40 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl relative text-slate-200">
+          <div className="print-area bg-[#111622] border border-brand-500/40 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl relative text-slate-200">
             <div className="text-center pb-4 border-b border-slate-800">
               <span className="text-xs uppercase font-extrabold text-emerald-400 tracking-widest block flex items-center justify-center gap-1.5 mb-1">
                 <CheckCircle2 size={16} />
@@ -332,7 +333,7 @@ export default function RenewalPage() {
               WhatsApp receipt message dispatched automatically to your registered phone number.
             </div>
 
-            <div className="flex gap-2.5">
+            <div className="flex gap-2.5 no-print">
               <button
                 onClick={() => setReceiptModal(null)}
                 className="w-1/2 py-2.5 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs uppercase hover:bg-slate-700 transition"
@@ -340,7 +341,7 @@ export default function RenewalPage() {
                 Close
               </button>
               <button
-                onClick={() => window.print()}
+                onClick={printPage}
                 className="w-1/2 py-2.5 rounded-xl bg-brand-500 text-white font-extrabold text-xs uppercase hover:bg-brand-600 transition flex items-center justify-center gap-1.5"
               >
                 <Printer size={15} />

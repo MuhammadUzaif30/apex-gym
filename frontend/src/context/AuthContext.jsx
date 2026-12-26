@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import api from '../api/client';
+import { isApp } from '../lib/native';
 
 const AuthContext = createContext();
 
@@ -18,8 +19,9 @@ export function AuthProvider({ children }) {
           setUser(res.data);
           localStorage.setItem('gym_user', JSON.stringify(res.data));
         })
-        .catch(() => {
-          logout();
+        .catch((err) => {
+          // In the app, a lost connection must not log the member out
+          if (!isApp || err.response) logout();
         })
         .finally(() => setLoading(false));
     } else {

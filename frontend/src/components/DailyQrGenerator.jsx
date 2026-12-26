@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import api from '../api/client';
+import { copyText, isApp, printHtml, saveImage } from '../lib/native';
 import { QRCodeSVG } from 'qrcode.react';
 import { QrCode, RefreshCw, Download, Users, Clock, CheckCircle, AlertCircle, Loader2, Copy } from 'lucide-react';
 
@@ -68,7 +69,7 @@ export default function DailyQrGenerator() {
 
   const copyToken = () => {
     if (!qrData?.qrToken) return;
-    navigator.clipboard.writeText(qrData.qrToken);
+    copyText(qrData.qrToken);
     setSuccessMsg('QR Token copied to clipboard!');
     setTimeout(() => setSuccessMsg(''), 2500);
   };
@@ -102,10 +103,7 @@ export default function DailyQrGenerator() {
       ctx.fillStyle = '#888';
       ctx.fillText(qrData?.qrToken?.substring(0, 30) + '...', size / 2, 392);
       URL.revokeObjectURL(url);
-      const link = document.createElement('a');
-      link.download = `gym-qr-${qrData?.date || 'today'}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
+      saveImage(`gym-qr-${qrData?.date || 'today'}.png`, canvas.toDataURL('image/png'));
     };
     img.src = url;
   };
@@ -115,8 +113,7 @@ export default function DailyQrGenerator() {
     if (!svg) return;
     const serializer = new XMLSerializer();
     const svgStr = serializer.serializeToString(svg);
-    const win = window.open('', '_blank');
-    win.document.write(`
+    const html = `
       <html><head><title>Daily QR Code - ${qrData?.date}</title>
       <style>
         body { font-family: Arial, sans-serif; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; margin:0; padding:20px; background:#fff; }
@@ -131,9 +128,15 @@ export default function DailyQrGenerator() {
         ${svgStr}
         <p class="token">${qrData?.qrToken}</p>
         <p style="margin-top:16px;color:#333;font-size:12px;">Scan this QR code with the Gym Member App to check in today.</p>
-        <script>window.print();<\/script>
+        ${isApp ? '' : '<script>window.print();</script>'}
       </body></html>
-    `);
+    `;
+    if (isApp) {
+      printHtml(`Daily QR Code - ${qrData?.date}`, html);
+      return;
+    }
+    const win = window.open('', '_blank');
+    win.document.write(html);
     win.document.close();
   };
 

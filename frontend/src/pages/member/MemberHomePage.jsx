@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { Html5Qrcode } from 'html5-qrcode';
 import api from '../../api/client';
 import { CountUp } from '../../components/ui';
+import { cameraBlockedText } from '../../lib/native';
 import {
   Flame,
   QrCode,
@@ -31,7 +32,7 @@ const friendlyCameraError = (err) => {
     return 'The camera only works on localhost or a secure (https) address.';
   }
   if (/NotAllowed|Permission|denied/i.test(text)) {
-    return 'Camera access is blocked. Allow it in the browser address bar, then refresh the page.';
+    return cameraBlockedText;
   }
   if (/NotFound|DevicesNotFound|no camera/i.test(text)) {
     return 'No camera was found on this device.';

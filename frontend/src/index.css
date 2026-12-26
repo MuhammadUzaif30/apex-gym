@@ -111,8 +111,10 @@
 }
 
 @media print {
+  /* One white page with only the receipt. Android prints background colours, so they are removed. */
+  html, body { height: 100%; overflow: hidden; background: #fff !important; }
   body * { visibility: hidden; }
-  .print-area, .print-area * { visibility: visible; }
-  .print-area { position: fixed; inset: 0; margin: auto; box-shadow: none; }
+  .print-area, .print-area * { visibility: visible; background: #fff !important; color: #000 !important; }
+  .print-area { position: fixed; inset: 0; height: fit-content; margin: 0 auto; box-shadow: none; }
   .no-print { display: none !important; }
 }

@@ -1,7 +1,8 @@
 import React from 'react';
 import { useAuth } from '../context/AuthContext';
-import { Dumbbell, LogOut, Shield, User, Menu, X } from 'lucide-react';
+import { Dumbbell, LogOut, Shield, User, Menu, Server, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { isApp, openServerSettings } from '../lib/native';
 
 export default function Navbar({ onToggleSidebar, isSidebarOpen }) {
   const { user, logout, isAdmin } = useAuth();
@@ -69,6 +70,16 @@ export default function Navbar({ onToggleSidebar, isSidebarOpen }) {
             >
               {isAdmin ? <Shield size={16} /> : <User size={16} />}
             </div>
+
+            {isApp && (
+              <button
+                onClick={openServerSettings}
+                title="Server settings"
+                className="p-2 text-slate-300 hover:text-white hover:bg-white/10 rounded-lg transition"
+              >
+                <Server size={18} />
+              </button>
+            )}
 
             <button
               onClick={handleLogout}

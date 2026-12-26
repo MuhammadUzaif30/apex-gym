@@ -12,3 +12,7 @@ frontend/dist/
 .env
 .env.*
 !.env.example
+
+*.pem
+*.key
+*.jks

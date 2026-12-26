@@ -3,6 +3,7 @@ import { Camera, Save, ShieldCheck, Square, Trophy } from 'lucide-react';
 import api from '../../api/client';
 import { errorText, toast } from '../../components/ui';
 import { Card, Loaded, PageHeader, dateTime, useApi } from '../../components/ui/page';
+import { cameraBlockedText, isApp, isEmulator, keepScreenOn } from '../../lib/native';
 import { EXERCISES, RepCounter } from '../../lib/repCounter';
 
 const BONES = [[11, 12], [11, 13], [13, 15], [12, 14], [14, 16], [11, 23], [12, 24], [23, 24], [23, 25], [25, 27], [24, 26], [26, 28]];
@@ -23,6 +24,7 @@ async function createDetector(delegate) {
 
 /** Uses the graphics card if it is fast enough, otherwise the processor. */
 async function pickDetector(video) {
+  if (isEmulator) return createDetector('CPU');
   let gpu;
   try {
     gpu = await createDetector('GPU');
@@ -39,7 +41,7 @@ async function pickDetector(video) {
 
 function cameraMessage(err) {
   if (!window.isSecureContext || !navigator.mediaDevices) return 'The camera only works on localhost or a secure (https) address.';
-  if (err?.name === 'NotAllowedError') return 'Camera access is blocked. Allow it in the browser address bar, then try again.';
+  if (err?.name === 'NotAllowedError') return cameraBlockedText;
   if (err?.name === 'NotFoundError') return 'No camera was found on this device.';
   if (err?.name === 'NotReadableError') return 'Another app is using the camera. Close it, then try again.';
   return 'The Rep Counter could not start. Please try again.';
@@ -93,6 +95,10 @@ export default function RepCounterPage() {
     session.current = null;
   };
   useEffect(() => release, []);
+  useEffect(() => {
+    keepScreenOn(status === 'live');
+    return () => keepScreenOn(false);
+  }, [status]);
 
   const start = async () => {
     release();
@@ -103,7 +109,7 @@ export default function RepCounterPage() {
     setView({ reps: 0, form: 0, depth: 0, tip: EXERCISES[exercise].setup, seconds: 0 });
     setStatus('loading');
     try {
-      s.stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 }, audio: false });
+      s.stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480, ...(isApp && { facingMode: 'user' }) }, audio: false });
       if (s.stopped) { s.stream.getTracks().forEach((t) => t.stop()); return; } // left the page while waiting
       video.current.srcObject = s.stream;
       await video.current.play();
@@ -171,7 +177,7 @@ export default function RepCounterPage() {
       </div>
 
       <div className="grid lg:grid-cols-[1.7fr_1fr] gap-5">
-        <div className="relative bg-black rounded-3xl overflow-hidden aspect-[4/3] text-white">
+        <div className={`relative bg-black rounded-3xl overflow-hidden text-white ${isApp ? 'aspect-[3/4] landscape:aspect-[4/3]' : 'aspect-[4/3]'}`}>
           <div className={`absolute inset-0 -scale-x-100 ${live ? '' : 'invisible'}`}>
             <video ref={video} muted playsInline className="absolute inset-0 w-full h-full object-contain" />
             <canvas ref={canvas} className="absolute inset-0 w-full h-full object-contain" />

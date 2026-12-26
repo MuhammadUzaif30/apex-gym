@@ -4,10 +4,11 @@ import { QRCodeSVG } from 'qrcode.react';
 import { Check, Copy, Flame, Maximize, Volume2, VolumeX, X } from 'lucide-react';
 import api from '../../api/client';
 import { toast } from '../../components/ui';
+import { copyText, keepScreenOn, serverUrl } from '../../lib/native';
 
 /** Reads the live stream with fetch, because EventSource cannot send the login token. */
 async function readStream(signal, onEvent, onOpen) {
-  const res = await fetch('/api/gate/stream', { signal, headers: { Authorization: `Bearer ${localStorage.getItem('gym_auth_token')}` } });
+  const res = await fetch(`${serverUrl}/api/gate/stream`, { signal, headers: { Authorization: `Bearer ${localStorage.getItem('gym_auth_token')}` } });
   if (!res.ok) throw new Error(`Stream refused: ${res.status}`);
   onOpen();
   const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
@@ -51,6 +52,11 @@ export default function GateScreenPage() {
   const [recent, setRecent] = useState([]);
   const [sound, setSound] = useState(false);
   const audio = useRef(null);
+
+  useEffect(() => {
+    keepScreenOn(true);
+    return () => keepScreenOn(false);
+  }, []);
 
   // Rotating code: ask for the next one when this one runs out
   useEffect(() => {
@@ -155,7 +161,7 @@ export default function GateScreenPage() {
           </div>
           <div className="h-2 rounded-full bg-white/15 mt-5 overflow-hidden"><div className={`h-full rounded-full transition-[width] duration-300 ease-linear ${seconds <= 5 ? 'bg-amber-400' : 'bg-[#ff2d78]'}`} style={{ width: code ? `${(left / (code.windowSeconds * 1000)) * 100}%` : 0 }} /></div>
           <p className="mt-3 text-white/80">New code in <strong className="text-white">{seconds}s</strong>. Screenshots stop working.</p>
-          <button type="button" disabled={!code} onClick={() => navigator.clipboard.writeText(code.token).then(() => toast('Code copied. It works for a few seconds only.'), () => toast.error('Could not copy the code.'))} className="mt-3 inline-flex items-center gap-2 text-sm text-white/65 hover:text-white py-2"><Copy size={15} /> Copy code for typing in</button>
+          <button type="button" disabled={!code} onClick={() => copyText(code.token).then(() => toast('Code copied. It works for a few seconds only.'), () => toast.error('Could not copy the code.'))} className="mt-3 inline-flex items-center gap-2 text-sm text-white/65 hover:text-white py-2"><Copy size={15} /> Copy code for typing in</button>
         </section>
       </main>
     </div>

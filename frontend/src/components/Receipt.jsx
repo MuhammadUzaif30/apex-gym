@@ -1,5 +1,6 @@
 import React from 'react';
 import { Printer } from 'lucide-react';
+import { printPage } from '../lib/native';
 
 /** Printable payment receipt, used by staff and members. Print styles are in index.css. */
 export default function Receipt({ payment, onClose }) {
@@ -27,7 +28,7 @@ export default function Receipt({ payment, onClose }) {
         </dl>
         <div className="flex gap-3 no-print">
           <button type="button" onClick={onClose} className="flex-1 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-sm transition">Close</button>
-          <button type="button" onClick={() => window.print()} className="flex-1 py-3 rounded-xl bg-[#ff2d78] hover:bg-black text-white font-bold text-sm transition flex items-center justify-center gap-2"><Printer size={16} /> Print</button>
+          <button type="button" onClick={printPage} className="flex-1 py-3 rounded-xl bg-[#ff2d78] hover:bg-black text-white font-bold text-sm transition flex items-center justify-center gap-2"><Printer size={16} /> Print</button>
         </div>
       </div>
     </div>

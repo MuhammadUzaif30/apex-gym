@@ -1,9 +1,10 @@
 import axios from 'axios';
+import { isApp, reportServerUnreachable, serverUrl } from '../lib/native';
 
 const api = axios.create({
   // No default Content-Type: axios picks JSON or multipart itself.
   // Forcing JSON here would silently break photo and profile uploads.
-  baseURL: '',
+  baseURL: serverUrl,
 });
 
 api.interceptors.request.use(
@@ -20,6 +21,7 @@ api.interceptors.request.use(
 api.interceptors.response.use(
   (response) => response,
   (error) => {
+    if (isApp && error.code === 'ERR_NETWORK') reportServerUnreachable();
     if (error.response && error.response.status === 401) {
       const isPublic = !/^\/(admin\/|member\/|calorie-scanner|food-diary|bmi-calculator|edit-profile)/.test(window.location.pathname);
       if (!isPublic) {

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { User, Mail, Phone, Lock, Ruler, Weight, Camera, Save, CheckCircle } from 'lucide-react';
 import api from '../api/client';
+import { fileUrl } from '../lib/native';
 
 export default function EditProfilePage() {
   const [formData, setFormData] = useState({
@@ -34,7 +35,7 @@ export default function EditProfilePage() {
         weight: data.weight || ''
       });
       if (data.profilePicture) {
-        setPreviewImage(data.profilePicture);
+        setPreviewImage(fileUrl(data.profilePicture));
       }
     } catch (err) {
       console.error('Failed to load user profile', err);
@@ -80,7 +81,7 @@ export default function EditProfilePage() {
 
       setSuccessMessage('Profile updated successfully!');
       if (result?.profilePicture) {
-        setPreviewImage(result.profilePicture);
+        setPreviewImage(fileUrl(result.profilePicture));
       }
       setFormData((prev) => ({ ...prev, password: '' }));
     } catch (err) {
@@ -127,7 +128,7 @@ export default function EditProfilePage() {
           </div>
           <div>
             <h3 className="text-white font-bold text-base">Profile Picture</h3>
-            <p className="text-xs text-slate-400 mt-0.5">Upload a clear photo. JPG, PNG or GIF.</p>
+            <p className="text-xs text-slate-400 mt-0.5">Tap the picture to change it. JPG, PNG or GIF.</p>
           </div>
         </div>
 

@@ -113,8 +113,8 @@ export default function AddonsPage() {
     <div className="space-y-8 max-w-5xl mx-auto">
       {/* Header */}
       <div className="pb-4 border-b border-slate-800">
-        <h1 className="text-3xl font-black text-slate-900 tracking-tight uppercase flex items-center gap-3">
-          <span>Add-ons Store &</span>
+        <h1 className="text-3xl font-black text-slate-900 tracking-tight uppercase">
+          Add-ons Store &amp;{' '}
           <span className="text-brand-500">Settings</span>
         </h1>
         <p className="text-xs text-slate-600 mt-1">
